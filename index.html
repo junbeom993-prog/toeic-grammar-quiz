@@ -48,8 +48,8 @@ label{display:flex;gap:8px;align-items:center;min-height:46px;padding:8px 12px;b
 label input{width:18px;height:18px;accent-color:var(--or);flex:none;margin:0}
 label:has(input:checked){border-color:var(--or);background:var(--tint)}
 .done label{cursor:default}
-label.right{border-color:var(--ok);background:var(--okT);color:var(--ok);font-weight:700}
-label.wrong{border-color:var(--no);background:var(--noT);color:var(--no);text-decoration:line-through}
+label.right,label.right:has(input:checked){border-color:var(--ok);background:var(--okT);color:var(--ok);font-weight:700}
+label.wrong,label.wrong:has(input:checked){border-color:var(--no);background:var(--noT);color:var(--no);text-decoration:line-through}
 .exp{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--blT);font-size:15px}
 .exp b{color:var(--bl)}
 .score{text-align:center;padding:26px 16px;border-radius:12px;background:var(--tint);margin-bottom:24px}
@@ -394,7 +394,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214084848',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214085050',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
