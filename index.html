@@ -59,6 +59,11 @@ label.wrong,label.wrong:has(input:checked){border-color:var(--no);background:var
 .dock{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
 .dock span{color:var(--soft);font-size:15px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.who button{min-height:84px;font-size:22px;display:grid;place-content:center;gap:2px}
+.who small{font-size:13px;font-weight:500;opacity:.9}
+.sync{font-size:14px;color:var(--soft);margin:0 0 16px}
+button.link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--orInk);text-decoration:underline}
 .note{font-size:13px;color:var(--soft);margin-top:20px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -66,7 +71,7 @@ label.wrong,label.wrong:has(input:checked){border-color:var(--no);background:var
 <body>
 <header><div class="wrap">
 <h1>토익 RC 문법 랜덤 테스트</h1>
-<p>명사부터 가정법까지 17개 단원, 298문제를 섞어 20문제씩 풉니다.</p>
+<p>명사부터 가정법까지 18개 단원, 298문제를 골고루 섞어 20문제씩 풉니다.</p>
 <div class="stat" id="stat"></div>
 <div class="bar"><i id="prog" style="width:0"></i></div>
 </div></header>
@@ -394,12 +399,16 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214085054',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214085744',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
 }).catch(()=>{});
-const KEY='toeic-rc-random-v1',SIZE=20,L='ABCD';
+const KEY='toeic-rc-v2-',SIZE=20,L='ABCD';
+const PEOPLE=[['hjb','황준범'],['lsh','이승호'],['kjh','김진현']];
+const DATA='https://api.github.com/repos/junbeom993-prog/toeic-grammar-quiz-data/contents/progress/';
+const TK='';
+const tok=(()=>{if(!TK)return'';const k='toeic-quiz',b=atob(TK);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return s})();
 const bank=[];let unit='';
 for(const line of document.getElementById('bank').textContent.split('\n')){
   const t=line.trim();if(!t)continue;
@@ -407,44 +416,115 @@ for(const line of document.getElementById('bank').textContent.split('\n')){
   const [q,o,a,e]=t.split(' | ');
   bank.push({id:bank.length,unit,q,o:o.split(' / '),a:L.indexOf(a.trim()),e});
 }
-const ALL=bank.map(b=>b.id);
+const N=bank.length,UNITS=[...new Set(bank.map(b=>b.unit))];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let S;
-const load=()=>{try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-  if(!S||!Array.isArray(S.deck)||S.deck.length!==ALL.length)S={deck:shuffle(ALL),pos:0,round:1,wrong:[],cur:null,solved:0,correct:0}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-load();
-const app=document.getElementById('app'),dock=document.getElementById('dock'),cnt=document.getElementById('cnt'),gradeBtn=document.getElementById('grade');
+const queues=()=>Object.fromEntries(UNITS.map(u=>[u,shuffle(bank.filter(b=>b.unit===u).map(b=>b.id))]));
+const fresh=()=>({v:2,q:queues(),round:1,wrong:[],cur:null,solved:0,correct:0,t:0});
+const left=st=>UNITS.reduce((n,u)=>n+st.q[u].length,0);
+function fix(st){
+  if(!st||st.v!==2||typeof st.q!=='object')return fresh();
+  const ok=i=>Number.isInteger(i)&&i>=0&&i<N;
+  for(const u of UNITS){const a=Array.isArray(st.q[u])?st.q[u].filter(i=>ok(i)&&bank[i].unit===u):null;st.q[u]=a||shuffle(bank.filter(b=>b.unit===u).map(b=>b.id))}
+  for(const k of Object.keys(st.q))if(!UNITS.includes(k))delete st.q[k];
+  st.wrong=(st.wrong||[]).filter(ok);
+  if(st.cur&&!(Array.isArray(st.cur.ids)&&st.cur.ids.every(ok)))st.cur=null;
+  return st;
+}
+const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,''))));
+const gh=(id,opt={})=>fetch(DATA+id+'.json?t='+Date.now(),Object.assign({cache:'no-store'},opt,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}}));
+const sha={};
+async function getRemote(id){
+  if(!tok)return null;
+  const r=await gh(id);if(r.status===404){sha[id]=null;return null}
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();sha[id]=j.sha;return JSON.parse(dec(j.content));
+}
+const getLocal=id=>{try{return JSON.parse(localStorage.getItem(KEY+id))}catch(e){return null}};
 
+let P=null,S=null,timer=null,busy=false,again=false;
+const app=document.getElementById('app'),dock=document.getElementById('dock'),cnt=document.getElementById('cnt'),gradeBtn=document.getElementById('grade');
+const nameOf=id=>(PEOPLE.find(p=>p[0]===id)||[])[1]||'';
+function status(t){const e=document.getElementById('sync');if(e)e.textContent=t}
+function save(){
+  S.t=Date.now();try{localStorage.setItem(KEY+P,JSON.stringify(S))}catch(e){}
+  if(!tok){status('이 기기에만 저장됨');return}
+  status('저장 중…');clearTimeout(timer);timer=setTimeout(push,1200);
+}
+async function push(keep){
+  if(!tok||!P)return;if(busy){again=true;return}
+  busy=true;const id=P,body=JSON.stringify(S);
+  try{
+    for(let n=0;n<3;n++){
+      const r=await gh(id,{method:'PUT',keepalive:!!keep,body:JSON.stringify({message:nameOf(id)+' 진행 저장',content:enc(body),...(sha[id]?{sha:sha[id]}:{})})});
+      if(r.ok){sha[id]=(await r.json()).content.sha;status('저장됨 · 어느 기기에서든 이어서 풀 수 있습니다');break}
+      if(r.status===409||r.status===422){await getRemote(id).catch(()=>{});continue}
+      throw new Error(r.status);
+    }
+  }catch(e){status('인터넷 저장 실패 · 이 기기에는 저장됨 (다음 저장 때 다시 시도)')}
+  busy=false;if(again){again=false;push()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){clearTimeout(timer);timer=null;push(true)}});
+
+async function choose(id){
+  P=id;app.innerHTML=`<div class="panel"><h2>${esc(nameOf(id))} 님 기록을 불러오는 중…</h2></div>`;dock.hidden=true;
+  let remote=null,err=false;try{remote=await getRemote(id)}catch(e){err=true}
+  const local=getLocal(id);
+  S=fix((remote&&(!local||(remote.t||0)>=(local.t||0)))?remote:local);
+  if(local&&(!remote||(local.t||0)>(remote.t||0)))save();
+  render();scrollTo(0,0);
+  status(!tok?'이 기기에만 저장됨':err?'인터넷 기록을 못 불러와 이 기기 기록으로 시작했습니다':'불러옴 · 어느 기기에서든 이어서 풀 수 있습니다');
+}
 function deal(){
-  let ids=S.deck.slice(S.pos,S.pos+SIZE);S.pos+=ids.length;
+  const ids=[];
+  // 단원별 몫 = 남은 문제 수에 비례(최대잉여법). 모든 단원이 한 바퀴 끝에 함께 바닥나서 끝까지 고르게 섞인다
+  const fill=()=>{
+    const need=SIZE-ids.length,us=UNITS.filter(u=>S.q[u].length);if(!us.length||need<=0)return;
+    const R=us.reduce((n,u)=>n+S.q[u].length,0),give={},frac={};let n=0;
+    for(const u of us){const s=Math.min(need*S.q[u].length/R,S.q[u].length);give[u]=Math.floor(s);frac[u]=s-give[u]+Math.random()*1e-6;n+=give[u]}
+    for(const u of us.slice().sort((x,y)=>frac[y]-frac[x])){if(n>=need)break;if(give[u]<S.q[u].length){give[u]++;n++}}
+    while(n<need){const u=us.find(u=>give[u]<S.q[u].length);if(!u)break;give[u]++;n++}
+    for(const u of us)for(let k=0;k<give[u];k++)ids.push(S.q[u].pop());
+  };
+  fill();
   if(ids.length<SIZE){
-    const nd=shuffle(ALL.filter(i=>!ids.includes(i))).concat(shuffle(ids));
-    const need=SIZE-ids.length;ids=ids.concat(nd.slice(0,need));
-    S.deck=nd;S.pos=need;S.round++;
-  }else if(S.pos>=S.deck.length){S.deck=shuffle(ALL);S.pos=0;S.round++}
-  S.cur={ids,ans:{},graded:false,review:false};save();render();scrollTo(0,0);
+    // 한 바퀴 끝: 새 바퀴를 섞되, 이번 세트에 이미 든 문제는 잠시 빼 두었다가 새 바퀴 맨 뒤(가장 늦게 나올 자리)에 돌려놓는다
+    S.q=queues();S.round++;const held={};
+    for(const u of UNITS){held[u]=S.q[u].filter(i=>ids.includes(i));S.q[u]=S.q[u].filter(i=>!ids.includes(i))}
+    fill();for(const u of UNITS)S.q[u]=held[u].concat(S.q[u]);
+  }
+  S.cur={ids:shuffle(ids),ans:{},graded:false,review:false};save();render();scrollTo(0,0);
 }
 function dealWrong(){
   const ids=shuffle(S.wrong).slice(0,SIZE);if(!ids.length)return;
   S.cur={ids,ans:{},graded:false,review:true};save();render();scrollTo(0,0);
 }
 function stat(){
-  const done=S.pos,tot=ALL.length;
-  document.getElementById('stat').innerHTML=
-   `<span><b>${S.round}</b>바퀴째</span><span><b>${done}</b>/ ${tot}문제 출제</span><span><b>${S.wrong.length}</b>오답 노트</span>`+
+  const st=document.getElementById('stat'),pr=document.getElementById('prog');
+  if(!S){st.innerHTML='';pr.style.width='0';return}
+  const done=N-left(S);
+  st.innerHTML=`<span><b>${esc(nameOf(P))}</b>님</span><span><b>${S.round}</b>바퀴째</span><span><b>${done}</b>/ ${N}문제 출제</span><span><b>${S.wrong.length}</b>오답 노트</span>`+
    (S.solved?`<span><b>${Math.round(S.correct/S.solved*100)}%</b>누적 정답률</span>`:'');
-  document.getElementById('prog').style.width=(done/tot*100)+'%';
+  pr.style.width=(done/N*100)+'%';
 }
 function stem(q){return esc(q).replace('_____','<u>&nbsp;</u>')}
+function who(){
+  P=null;S=null;stat();dock.hidden=true;
+  app.innerHTML=`<div class="panel"><h2>누가 푸나요?</h2><p>이름을 고르면 그 사람이 풀던 곳부터 이어서 나옵니다. 휴대폰·PC 어느 기기에서든 이어집니다.</p>
+   <div class="who">${PEOPLE.map(([id,nm])=>`<button data-who="${id}">${esc(nm)}<small id="w-${id}">${tok?'기록 확인 중…':''}</small></button>`).join('')}</div></div>
+   <p class="note">출처: TOEIC RC 수업 자료(스파르타·해커스 기반) Unit 1~18 Check Up·Practice·Actual Test. 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
+  for(const [id] of PEOPLE)getRemote(id).then(r=>{const l=getLocal(id),s=(r&&(!l||(r.t||0)>=(l.t||0)))?r:l,e=document.getElementById('w-'+id);
+    if(e)e.textContent=s&&s.v===2?`${s.round}바퀴째 · ${N-UNITS.reduce((n,u)=>n+((s.q||{})[u]||[]).length,0)}/${N}문제`:'처음 시작'}).catch(()=>{const e=document.getElementById('w-'+id);if(e)e.textContent=''});
+}
 function render(){
+  if(!P)return who();
   stat();const c=S.cur;
+  const wbtn=S.wrong.length?`<button class="ghost" id="rw">틀린 문제만 풀기 (${S.wrong.length})</button>`:`<button class="ghost" disabled>틀린 문제 없음</button>`;
+  const bar=`<p class="sync"><span id="sync"></span> · <button class="link" id="swap">다른 사람으로 바꾸기</button> · <button class="link" id="reset">처음부터 다시 풀기</button></p>`;
   if(!c){
     dock.hidden=true;
-    app.innerHTML=`<div class="panel"><h2>시작하기</h2><p>17개 단원 298문제가 무작위 순서로 20문제씩 나옵니다. 한 바퀴(298문제)를 다 풀기 전에는 같은 문제가 다시 나오지 않습니다. 진행 상황은 이 브라우저에 저장됩니다.</p>
-    <div class="btns"><button id="go">20문제 풀기</button>${S.wrong.length?`<button class="ghost" id="rw">오답만 다시 풀기 (${S.wrong.length})</button>`:''}</div></div>
-    <p class="note">출처: TOEIC RC 수업 자료(스파르타·해커스 기반) Unit 1~18 Check Up·Practice·Actual Test. 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
+    app.innerHTML=`<div class="panel"><h2>${esc(nameOf(P))} 님, 이어서 풀기</h2><p>모든 단원에서 골고루 섞어 20문제씩 나옵니다. 한 바퀴(${N}문제)를 다 풀기 전에는 같은 문제가 다시 나오지 않습니다. 틀린 문제는 따로 모였다가, [틀린 문제만 풀기]에서 맞히면 목록에서 빠집니다.</p>
+    <div class="btns"><button id="go">${N-left(S)?'이어서 20문제 풀기':'20문제 풀기'}</button>${wbtn}</div></div>`+bar;
     return;
   }
   const g=c.graded;let right=0;
@@ -458,13 +538,13 @@ function render(){
       <p class="stem">${stem(b.q)}</p><div class="opts">${opts}</div>
       ${g?`<p class="exp"><b>${my===b.a?'맞았습니다':(my==null?'안 풀었습니다':'틀렸습니다')} · 정답 (${L[b.a]}) ${esc(b.o[b.a])}</b><br>${esc(b.e)}</p>`:''}</li>`}).join('');
   const head=g?`<div class="score"><div class="big">${right} / ${c.ids.length}</div><p>${c.review?'오답 복습':'이번 세트'} 점수 · 틀린 문제는 오답 노트에 남습니다</p>
-     <div class="btns"><button id="go">다음 20문제</button>${S.wrong.length?`<button class="ghost" id="rw">오답만 다시 풀기 (${S.wrong.length})</button>`:''}</div></div>`
-    :`<div class="panel"><h2>${c.review?'오답 복습':'이번 세트'} ${c.ids.length}문제</h2><p>빈칸에 알맞은 것을 고른 뒤 아래 [채점하기]를 누르세요.</p></div>`;
-  app.innerHTML=head+`<ol class="${g?'done':''}">${items}</ol>`+(g?`<div class="btns" style="justify-content:center;margin-top:20px"><button id="go2">다음 20문제</button></div>`:'');
+     <div class="btns"><button id="go">다음 20문제</button>${wbtn}</div></div>`
+    :`<div class="panel"><h2>${esc(nameOf(P))} 님 · ${c.review?'오답 복습':'이번 세트'} ${c.ids.length}문제</h2><p>빈칸에 알맞은 것을 고른 뒤 아래 [채점하기]를 누르세요. 고른 답은 바로 저장되어 중간에 닫아도 이어서 풀 수 있습니다.</p></div>`;
+  app.innerHTML=bar+head+`<ol class="${g?'done':''}">${items}</ol>`+(g?`<div class="btns" style="justify-content:center;margin-top:20px"><button id="go2">다음 20문제</button></div>`:'');
   dock.hidden=g;count();
 }
 function count(){
-  if(!S.cur)return;const n=Object.keys(S.cur.ans).length,t=S.cur.ids.length;
+  if(!S||!S.cur)return;const n=Object.keys(S.cur.ans).length,t=S.cur.ids.length;
   cnt.textContent=`${n} / ${t}문제 답함`;
 }
 function grade(){
@@ -478,12 +558,18 @@ function grade(){
   S.wrong=[...w];c.graded=true;save();render();scrollTo(0,0);
 }
 app.addEventListener('change',e=>{
-  const r=e.target;if(r.type!=='radio'||!S.cur||S.cur.graded)return;
+  const r=e.target;if(r.type!=='radio'||!S||!S.cur||S.cur.graded)return;
   S.cur.ans[r.name.slice(1)]=+r.value;save();count();
   gradeBtn.dataset.sure='';gradeBtn.textContent='채점하기';
 });
 app.addEventListener('click',e=>{
-  const id=e.target.id;if(id==='go'||id==='go2')deal();else if(id==='rw')dealWrong();
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.who)return choose(t.dataset.who);
+  const id=t.id;if(id==='go'||id==='go2')deal();else if(id==='rw')dealWrong();
+  else if(id==='reset'){
+    if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='정말 처음부터 다시 시작할까요? 한 번 더 누르면 시작합니다 (틀린 문제 목록은 남습니다)';return}
+    const w=S.wrong;S=fresh();S.wrong=w;save();render();scrollTo(0,0)}
+  else if(id==='swap'){if(timer){clearTimeout(timer);timer=null;push()}who()}
 });
 gradeBtn.addEventListener('click',grade);
 render();
