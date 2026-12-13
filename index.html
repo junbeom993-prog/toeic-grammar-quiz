@@ -25,7 +25,7 @@ header p{margin:0;font-size:16px;opacity:.95}
 .stat b{font-size:22px;font-weight:800;margin-inline-end:4px}
 .bar{height:8px;background:rgba(255,255,255,.35);border-radius:4px;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;border-radius:4px}
-main{padding-block:24px 120px}
+main.wrap{padding-top:24px;padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .panel{background:var(--tint);border-radius:12px;padding:20px;margin-bottom:24px}
 .panel h2{margin:0 0 6px;font-size:22px}
 .panel p{margin:0 0 14px;color:var(--soft)}
@@ -394,7 +394,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214084702',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214084848',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
