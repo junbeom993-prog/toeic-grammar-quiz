@@ -394,7 +394,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214085050',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214085054',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -456,7 +456,7 @@ function render(){
       return `<label class="${lc}"><input type="radio" name="q${id}" value="${k}" ${my===k?'checked':''} ${g?'disabled':''}>(${L[k]}) ${esc(t)}</label>`}).join('');
     return `<li class="q${cls}"><div class="qh"><span class="num">${n+1}.</span>${g?`<span class="tag">${esc(b.unit)}</span>`:''}</div>
       <p class="stem">${stem(b.q)}</p><div class="opts">${opts}</div>
-      ${g?`<p class="exp"><b>${my===b.a?'정답':(my==null?'미응답':'오답')} · 정답 (${L[b.a]}) ${esc(b.o[b.a])}</b><br>${esc(b.e)}</p>`:''}</li>`}).join('');
+      ${g?`<p class="exp"><b>${my===b.a?'맞았습니다':(my==null?'안 풀었습니다':'틀렸습니다')} · 정답 (${L[b.a]}) ${esc(b.o[b.a])}</b><br>${esc(b.e)}</p>`:''}</li>`}).join('');
   const head=g?`<div class="score"><div class="big">${right} / ${c.ids.length}</div><p>${c.review?'오답 복습':'이번 세트'} 점수 · 틀린 문제는 오답 노트에 남습니다</p>
      <div class="btns"><button id="go">다음 20문제</button>${S.wrong.length?`<button class="ghost" id="rw">오답만 다시 풀기 (${S.wrong.length})</button>`:''}</div></div>`
     :`<div class="panel"><h2>${c.review?'오답 복습':'이번 세트'} ${c.ids.length}문제</h2><p>빈칸에 알맞은 것을 고른 뒤 아래 [채점하기]를 누르세요.</p></div>`;
