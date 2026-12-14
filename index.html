@@ -400,7 +400,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214090823',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214090826',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -513,7 +513,7 @@ function who(){
   P=null;S=null;stat();dock.hidden=true;
   app.innerHTML=`<div class="panel"><h2>본인 이름을 누르세요</h2><p>다른 이름을 누르면 그 사람 기록에 저장됩니다.</p>
    <div class="who">${PEOPLE.map(([id,nm])=>`<button data-who="${id}">${esc(nm)}<small id="w-${id}">${tok?'기록 확인 중…':''}</small></button>`).join('')}</div>
-   <ul class="howto"><li>20문제 풀고 맨 아래 <b>[채점하기]</b> → 점수·정답·해설</li><li>풀던 곳은 휴대폰·PC 어디서든 이어집니다</li><li><b>[틀린 문제만 풀기]</b> 맞히면 목록에서 빠짐 · <b>[처음부터 다시 풀기]</b></li><li>문제가 고쳐지면 같은 파일·주소에서 자동으로 최신</li></ul></div>
+   <ul class="howto"><li>20문제 풀고 맨 아래 <b>[채점하기]</b> → 점수·정답·해설</li><li>풀던 곳은 휴대폰·PC 어디서든 이어집니다</li><li><b>[틀린 문제만 풀기]</b> 맞히면 목록에서 빠짐 · <b>[처음부터 다시 풀기]</b> · <b>[오답 노트 비우기]</b></li><li>문제가 고쳐지면 같은 파일·주소에서 자동으로 최신</li></ul></div>
    <p class="note">출처: TOEIC RC 수업 자료(스파르타·해커스 기반) Unit 1~18 Check Up·Practice·Actual Test. 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
   for(const [id] of PEOPLE)getRemote(id).then(r=>{const l=getLocal(id),s=(r&&(!l||(r.t||0)>=(l.t||0)))?r:l,e=document.getElementById('w-'+id);
     if(e)e.textContent=s&&s.v===2?`${s.round}바퀴째 · ${N-UNITS.reduce((n,u)=>n+((s.q||{})[u]||[]).length,0)}/${N}문제`:'처음 시작'}).catch(()=>{const e=document.getElementById('w-'+id);if(e)e.textContent=''});
