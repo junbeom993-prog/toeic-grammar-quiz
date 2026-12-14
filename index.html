@@ -400,7 +400,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214090355',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214090823',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -522,7 +522,7 @@ function render(){
   if(!P)return who();
   stat();const c=S.cur;
   const wbtn=S.wrong.length?`<button class="ghost" id="rw">틀린 문제만 풀기 (${S.wrong.length})</button>`:`<button class="ghost" disabled>틀린 문제 없음</button>`;
-  const bar=`<p class="sync"><span id="sync"></span> · <button class="link" id="swap">다른 사람으로 바꾸기</button> · <button class="link" id="reset">처음부터 다시 풀기</button></p>`;
+  const bar=`<p class="sync"><span id="sync"></span> · <button class="link" id="swap">다른 사람으로 바꾸기</button> · <button class="link" id="reset">처음부터 다시 풀기</button>${S.wrong.length?` · <button class="link" id="wclear">오답 노트 비우기</button>`:''}</p>`;
   if(!c){
     dock.hidden=true;
     app.innerHTML=`<div class="panel"><h2>${esc(nameOf(P))} 님, 이어서 풀기</h2><p>모든 단원에서 골고루 섞어 20문제씩 나옵니다. 한 바퀴(${N}문제)를 다 풀기 전에는 같은 문제가 다시 나오지 않습니다. 틀린 문제는 따로 모였다가, [틀린 문제만 풀기]에서 맞히면 목록에서 빠집니다.</p>
@@ -571,6 +571,9 @@ app.addEventListener('click',e=>{
   else if(id==='reset'){
     if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='정말 처음부터 다시 시작할까요? 한 번 더 누르면 시작합니다 (틀린 문제 목록은 남습니다)';return}
     const w=S.wrong;S=fresh();S.wrong=w;save();render();scrollTo(0,0)}
+  else if(id==='wclear'){
+    if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent=`정말 오답 노트(${S.wrong.length}문제)를 비울까요? 한 번 더 누르면 비웁니다`;return}
+    S.wrong=[];save();render();scrollTo(0,0)}
   else if(id==='swap'){if(timer){clearTimeout(timer);timer=null;push()}who()}
 });
 gradeBtn.addEventListener('click',grade);
