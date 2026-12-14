@@ -65,6 +65,7 @@ label.wrong,label.wrong:has(input:checked){border-color:var(--no);background:var
 .sync{font-size:14px;color:var(--soft);margin:0 0 16px}
 button.link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--orInk);text-decoration:underline}
 .note{font-size:13px;color:var(--soft);margin-top:20px}
+.howto{margin:18px 0 0;padding-inline-start:20px;font-size:15px;line-height:1.7}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -399,7 +400,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214090351',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214090355',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
