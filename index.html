@@ -400,13 +400,13 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261214090826',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
+const APPVER='20261214091243',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/index.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
 }).catch(()=>{});
 const KEY='toeic-rc-v2-',SIZE=20,L='ABCD';
-const PEOPLE=[['hjb','황준범'],['lsh','이승호'],['kjh','김진현']];
+const PEOPLE=[['kjh','김진현'],['lsh','이승호'],['hjb','황준범']];
 const DATA='https://api.github.com/repos/junbeom993-prog/toeic-grammar-quiz-data/contents/progress/';
 const TK='EwYRARZPLgUIDiteVCoifUUyPjNEFVFZOnoLNwUSElcHNixKIiw/CAUHIQcqVSgEPggXVwdZDXcUOwcjBV8jBC1ZHBYuKDtWLhArZTctPDZHJlE/IEc4H1sCHiMo';
 const tok=(()=>{if(!TK)return'';const k='toeic-quiz',b=atob(TK);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));return s})();
