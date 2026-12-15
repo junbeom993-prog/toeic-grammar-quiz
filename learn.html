@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토익 문법 이해하며 풀기</title>
+<meta name="claude:search" content="토익 RC 문법 298문제를 단원별로 이해하며 푸는 학습 페이지. 단원마다 규칙 카드를 먼저 보고, 한 문제씩 풀면서 막히면 1단계 단서 보기(문장 속 단서 단어 강조), 2단계 규칙 힌트(정답을 가린 판단 규칙)를 차례로 열 수 있다. 틀리면 힌트를 보고 한 번 더 고를 수 있고, 풀고 나면 이유를 보여 준다. 문제마다 바로 이해·힌트로 해결·다시 볼 문제로 기록해 다시 볼 문제만 모아 풀 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#13161a);--ink:light-dark(#1a1d21,#ecf0f4);--soft:light-dark(#5f6670,#a9b1bb);
+--line:light-dark(#dfe4ea,#323a44);--card:light-dark(#fff,#1a1f25);--tint:light-dark(#eef4fb,#1b2430);
+--main:#2f63b8;--mainInk:light-dark(#2554a3,#86aef0);--acc:#e8732a;--accInk:light-dark(#b8520f,#ffa05c);
+--mark:light-dark(#ffe58a,#6b5a12);--ok:light-dark(#1f7a3d,#6fd08f);--okT:light-dark(#e8f6ec,#15281b);
+--no:light-dark(#c0262d,#ff7b7f);--noT:light-dark(#fdeced,#33191a);--hl:light-dark(#fff7e0,#2b2616)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--main);color:#fff;border-bottom:6px solid var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{padding-block:26px 22px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.95}
+main.wrap{padding-top:22px;padding-bottom:60px}
+h2{font-size:22px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.steps li{background:var(--tint);border-radius:10px;padding:12px;font-size:14px;line-height:1.45}
+.steps b{display:block;font-size:16px;color:var(--mainInk);margin-bottom:2px}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.unit{display:block;text-align:start;min-height:0;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.unit strong{display:block;font-size:19px;font-weight:800;margin-bottom:4px}
+.unit small{display:block;color:var(--soft);font-size:13px}
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.meter i{display:block;height:100%}
+.m2{background:var(--ok)}.m1{background:var(--acc)}.m0{background:var(--no)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin:0 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--mainInk)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--mainInk);text-decoration:underline;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rules{background:var(--tint);border-radius:12px;padding:18px 18px 16px;margin-bottom:18px}
+.rules ol{margin:0;padding-inline-start:22px}
+.rules li{margin:0 0 8px}
+.rules li:last-child{margin:0}
+.rules em{font-style:normal;color:var(--soft);font-size:14px}
+.rules b{color:var(--mainInk)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--soft);font-size:15px}
+.top b{color:var(--ink)}
+.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px}
+.stem{font-size:19px;line-height:1.75;margin:0 0 16px;font-weight:500}
+.stem u{text-decoration:none;display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 2px;text-align:center}
+.stem u.fill{color:var(--ok);border-color:var(--ok);font-weight:800}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.near{border-bottom:2px dotted var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:400px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;text-align:start;padding:8px 14px;min-height:50px}
+.opt span{color:var(--soft);margin-inline-end:8px;font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--okT);color:var(--ok);font-weight:800;opacity:1}
+.opt.wrong{border-color:var(--no);background:var(--noT);color:var(--no);text-decoration:line-through;opacity:1}
+.helps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.helps button{min-height:42px;font-size:15px}
+.box{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px}
+.box b{display:block;margin-bottom:2px}
+.b1{background:var(--hl)}.b1 b{color:var(--accInk)}
+.b2{background:var(--tint)}.b2 b{color:var(--mainInk)}
+.bx{background:var(--okT)}.bx b{color:var(--ok)}
+.bn{background:var(--noT)}.bn b{color:var(--no)}
+.res{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;margin-inline-start:6px}
+.r2{background:var(--okT);color:var(--ok)}.r1{background:var(--hl);color:var(--accInk)}.r0{background:var(--noT);color:var(--no)}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--mainInk);font-weight:700;min-height:36px}
+details .rules{margin:8px 0 0}
+.sum{text-align:center;padding:26px 16px;border-radius:12px;background:var(--tint)}
+.sum .big{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1;color:var(--mainInk)}
+.sum p{color:var(--soft);margin:8px 0 0}
+.sum .btns{justify-content:center}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>토익 문법 이해하며 풀기</h1>
+<p>외우지 말고, 단서를 보고 이유를 알고 고릅니다.</p>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script type="text/plain" id="bank">
+# 명사
+The _____ on Mr. Henson's resume show that he will be a valued member of our team. | accomplished / accomplishes / accomplishments / accomplishing | C | 관사 The 뒤 명사 자리, 동사 show가 복수형이라 복수 명사.
+Ms. Lucy called earlier today for _____ that the package she sent on Monday had been received. | confirm / confirms / confirmation / confirmed | C | 전치사 for 뒤는 명사 자리.
+When you place an order, be sure to include your _____ at the bottom of the order form. | to sign / signature / signed / sign | B | 소유격 your 뒤 명사 자리. sign(표지판)이 아니라 signature(서명).
+Mr. Gabrawy will check the storage cabinet before he orders more office _____. | supplies / supplying / supply / supplied | A | office supplies(사무용품)는 복수로 쓰는 복합명사.
+JC Soft is looking for a marketing manager with a high _____ of expertise in the field. | level / levels / leveled / being leveled | A | a high + 단수 가산명사: a high level of.
+_____ to the management workshops have been sent to all the department managers. | Invite / Inviting / Invitation / Invitations | D | 동사 have가 복수이므로 복수 명사 주어.
+Holland & Barrett is the only _____ of premium dairy products in the Tiaren Lakes region. | distributed / distributing / distribution / distributor | D | 회사 = 유통업체(사람·주체 명사) distributor.
+The seminar _____ must register by phone at least two weeks in advance. | attendance / attends / attention / attendees | D | 등록하는 주체는 사람: attendees(참석자).
+Generally speaking, doctors need written _____ in order to release patients' medical records. | authorized / authorizes / authorization / authority | C | 형용사 written 뒤 명사, 의미상 '서면 허가' authorization.
+Hyper Ltd. has become an industry _____ in digital audio production. | leader / leadership / leading / leads | A | an industry leader(업계 선두 주자), 관사 an과 어울리는 가산명사.
+The Dmitri Glass Factory recently issued an important update to its _____ regulations. | safe / safety / safeties / safely | B | safety regulations(안전 규정) 복합명사.
+The Radisson Hotel requires that guests present a major credit card to complete the _____ process. | registers / registered / register / registration | D | registration process(등록 절차) 복합명사.
+The board members have indicated their _____ of the expansion of the facility. | approval / approves | A | 소유격 their 뒤 명사 자리.
+A team of _____ regularly checks the quality of all products. | inspectors / inspections | A | 품질을 점검하는 것은 사람: inspectors(검사관).
+The consultant conducted an analysis of our _____. | perform / performance | B | 소유격 our 뒤 명사 자리.
+It is mandatory for all employees to attend the _____ training on Friday. | safety / safely | A | safety training(안전 교육) 복합명사.
+Each visitor must pick up a _____ pass from the receptionist at the main entrance. | secure / security | B | security pass(출입증) 복합명사.
+I want to work for a leading _____ in the financial industry. | company / companies | A | 부정관사 a 뒤에는 단수 명사.
+Ms. Boniadi will continue working at Maruti Holdings until her _____ arrives. | replacing / replacement | B | 소유격 her 뒤 명사, replacement(후임자).
+The PR manager position requires a candidate with outstanding communication _____. | skill / skills | B | 가산명사 skill은 관사 없이 단수로 못 씀 → skills.
+The Lowell Group has increased its employee productivity by offering _____ on time management. | lecture / lectures | B | 가산명사 lecture가 관사 없이 쓰였으므로 복수.
+_____ are required to provide at least two references from previous employers. | Applicants / Applications | A | 추천서를 내는 것은 사람: applicants(지원자).
+The next _____ of the travel guide will include information about hiking and biking trails. | edits / edition | B | the next edition(다음 판).
+The senior media _____ for the SSI Group coordinates the planning of all promotional campaigns. | director / direction | A | 기획을 조정하는 주체는 사람: director.
+Employees are asked to call the help desk at extension 130 for _____ with any technical difficulties. | assistance / assistant | A | 관사 없이 쓰는 불가산명사 assistance(도움). assistant는 가산명사.
+_____ who wish to telecommute should discuss the matter with their immediate supervisor. | Employees / Employment | A | who가 받는 사람 명사: Employees.
+Basic _____ precautions should be observed when removing computer parts. | safety / safely | A | safety precautions(안전 수칙) 복합명사.
+To make your next _____ with Dr. Horton, please call his office during business hours today. | appointed / appoint / appointment / appoints | C | 형용사 next 뒤 명사, appointment(예약).
+After a close _____ of the current fire danger conditions by the fire chief, the decision was made to cancel the 25th annual Malibu Concert. | evaluate / evaluated / evaluates / evaluation | D | a close(형용사) 뒤 명사 자리.
+All job _____ are asked to bring an essay explaining how they would feel about working for a small business. | applicants / applications / apply / applied | A | 에세이를 가져오는 것은 사람: job applicants.
+If our maintenance team can be of any further _____ or should you have any questions, please feel free to contact us directly. | assist / assists / assisted / assistance | D | be of assistance(도움이 되다), further 뒤 명사.
+# 대명사
+_____ can reserve a flight at a discounted price by calling our travel agency at least 24 hours in advance. | Your / Yours / You / Yourself | C | 동사 can reserve 앞 주어 자리 → 주격 You.
+Mr. Felton has been selected as the employee of the month by _____ co-workers. | he / his / him / himself | B | 명사 co-workers 앞 소유격.
+The clerk collects packages from each department twice a day and takes _____ to the mailroom. | they / theirs / their / them | D | 동사 takes의 목적어 → 목적격 them(= packages).
+Ms. Lin will try the new accounting software _____ before commenting on it. | she / her / hers / herself | D | 완전한 문장 뒤 '직접' 강조 → 재귀대명사 강조 용법.
+At the end of the meeting, we found _____ looking over the documents in detail again and again. | we / our / ours / ourselves | D | 주어 we = 목적어 → 재귀대명사 ourselves.
+Although teamwork is emphasized, many employees at PT Industries still prefer to do things on _____. | their / themselves / them / their own | D | on one's own(혼자서).
+Jim's sales experience and _____ of his colleagues allowed them to join the international sales team. | it / there / that / his | C | 단수 명사 experience 반복을 피하는 that of.
+Most companies use their own brand names to distinguish their products from _____ of other companies. | it / that / them / those | D | 복수 products를 받는 those of.
+_____ who want to participate in the workshop on March 11 must contact Ms. Daiso by Monday. | Those / Them / They / Herself | A | Those who ~ : ~하는 사람들.
+The contact module helps people get in touch with _____. | one another / another / the other / other | A | get in touch with one another(서로 연락하다).
+If your washing machine malfunctions, you may replace it with _____ or get a full refund. | another / one another / one / other | A | 같은 종류의 '다른 하나' → another.
+The weekly rail pass from Edmonton to Toronto is the most economic option for commuters, but _____ are also available. | one / other / another / others | D | 복수 동사 are 앞 → 대명사 others(다른 것들).
+_____ the technical staff members are encouraged to attend the international computer conference. | Each / Every / Most / All | D | All the + 복수 명사. Each/Every는 단수, Most는 the 바로 앞에 못 옴(most of the).
+_____ of our twenty branch offices around the country has its own warehouse serving as the distribution center for the allocated area. | Most / All / Every / Each | D | Each of + 복수 명사 + 단수 동사(has). Every는 of와 못 씀.
+The general manager expressed his gratitude to _____ of the dedicated and loyal employees. | all / every / ones / much | A | all of the + 복수 명사.
+I can assure _____ that I will be able to make a big contribution to your Sales Department. | you / your / yourself / yours | A | assure 사람 that ~ : 목적격 you.
+Through his excellent risk-management work, Mr. Lee has shown _____ to be a future executive. | he / him / himself / his | C | 주어 Mr. Lee = 목적어 → 재귀대명사 himself.
+Mr. Hoffman received a letter inviting _____ to take the branch manager position. | he / him / his / himself | B | inviting의 주체는 letter, 목적어는 Mr. Hoffman → him.
+You should make compromises between your needs and _____ of your partner. | that / those | B | 복수 needs를 받으므로 those.
+_____ of the articles was corrected by the end of the month. | Each / Every | A | Each of + 복수 명사 + 단수 동사. Every는 대명사로 못 씀.
+_____ of the employees said they were unsatisfied with their job. | No / None | B | of 앞 대명사 자리 → None. No는 형용사.
+Please contact Ms. Bell and Mr. Corden and ask if _____ are available next Monday. | themselves / they | B | if절의 주어 자리 → 주격 they.
+TJ International has established _____ by producing the best-quality products. | it / itself | B | 주어 TJ International = 목적어 → itself.
+Ms. Irvin's work skills are so efficient that she could do all the work by _____. | her / herself | B | by oneself(혼자서).
+Brian talked so persuasively that all the directors agreed with _____. | him / himself | A | 절의 주어 directors ≠ Brian → him.
+Paula's work as a student volunteer at a hospital made _____ interested in becoming a nurse. | her / herself | A | 주어는 Paula's work, 목적어는 Paula → her.
+_____ interested in the advertisement should contact Ms. Allen in the Personnel Department. | Them / Those | B | Those (who are) interested ~ : ~에 관심 있는 사람들.
+Working people should prepare for their retirement by saving at least 20 percent of _____ monthly income. | their / them | A | 명사 income 앞 소유격.
+The American standard of living is still higher than _____ of other countries in the world. | that / those | A | 단수 standard of living을 받으므로 that.
+AP Computers will release its new model soon, but we have not yet finished designing _____. | us / ours | B | ours = our new model(소유대명사).
+_____ of the local farmers have decided to combine their efforts to face competition from foreign agricultural producers. | Some / Each | A | 복수 동사 have → Some. Each는 단수 동사.
+The company is searching for more qualified market analysts to compete against _____. | other / others | B | 목적어 자리 대명사 → others. other는 형용사로 명사가 필요.
+At _____ 10th anniversary celebration, Timeline unveiled some ambitious projects for the next 10 years. | it / its | B | 명사구 앞 소유격 its.
+# 형용사
+If you reserve an airplane ticket two months before departing, you will get a _____ discount. | subsidy / substantial / substance / substantially | B | 관사와 명사 사이 형용사 자리: a substantial discount.
+Though Mr. Ana considered it _____ to finish the report by the deadline, he managed to hand it in on time. | difficult / difficulty / difficultly / difficultness | A | consider it + 형용사(목적격 보어) + to V.
+It is not _____ to discuss confidential information outside the company. | appropriateness / appropriate / appropriately / most appropriately | B | be동사 뒤 보어 → 형용사.
+_____ international passengers must arrive at the airport at least two hours before their departure time. | Much / How / Who / All | D | 복수 가산명사 앞 수량 형용사 All. Much는 불가산.
+You should inspect contents of _____ package to ensure that the shipment is in good condition. | some / another / others / other | B | 단수 가산명사 package 앞 → another. other는 복수·불가산 앞.
+Due to Time Delivery's rising rates, we are looking for _____ delivery company. | few / each / many / whichever | B | 단수 가산명사 company 앞에 올 수 있는 수량 형용사는 each. few·many는 복수 명사 앞.
+The _____ audiovisual equipment is available to help make events such as conferences and seminars run smoothly. | late / lately / later / latest | D | the latest(최신의) 장비.
+All employees should be _____ of their colleagues by speaking softly in the office. | considerable / considerate / consideration / considerably | B | considerate(배려하는) vs considerable(상당한). be considerate of.
+A good coordinator must remain calm at all times and avoid becoming _____ with representatives of other firms. | argumentative / argument / arguable / argue | A | become + 형용사 보어, argumentative(논쟁적인).
+If you are over 18 years old, you are _____ to enter the International Peace Poster Contest. | eligibility / eligibleness / eligible / eligibly | C | be eligible to V(~할 자격이 있다).
+We are sorry to let you know that Pacific Airways is not _____ for any lost luggage. | responsive / responsible / respond / response | B | be responsible for(~에 책임이 있다).
+Mr. Jones cannot attend the conference, but Mr. Park will be able _____ the company there. | representing / represented / to representing / to represent | D | be able to + 동사원형.
+Evans Consulting earned the _____ trust of its clients through its thorough analysis. | complete / completion | A | 관사와 명사 사이 형용사 자리.
+The medical building will be _____ for use by the end of the month. | ready / readily | A | be동사 뒤 보어 → 형용사 ready.
+Investors remain _____ about the stock price. | optimistic / optimistically | A | remain + 형용사 보어.
+It seems _____ that Mr. Anderson is the most qualified person for the job. | evident / evidently | A | seem + 형용사 보어.
+The publishers are _____ that the book will be ready for distribution before the new year. | hopeful / hopefully | A | be동사 뒤 보어 → 형용사.
+Many staff _____ have to work on the weekend to meet the deadline. | member / members | B | Many + 복수 명사.
+Mr. Dalton's team simply needed _____ encouragement to improve its sales results. | a little / a few | A | encouragement는 불가산명사 → a little.
+The board of directors has shown little _____ in increasing investments. | interest / interests | A | little + 불가산명사, '관심'의 interest는 단수.
+Please ensure that _____ mobile electronic devices are turned off during presentations. | all / every | A | 복수 명사 devices 앞 → all.
+Computer users are supposed to change passwords _____ 30 days. | all / every | B | every + 숫자 + 복수 명사: ~마다.
+When S-Cable went out of business, all its customers were forced to use _____ cable providers. | another / other | B | 복수 명사 providers 앞 → other.
+The Web site provides tourism, travel, and _____ information about New Zealand. | another / other | B | 불가산명사 information 앞 → other.
+The improvement in sales figures had a _____ effect on the company as a whole. | beneficial / benefitted | A | beneficial effect(유익한 효과).
+The city of Toronto is _____ for the general maintenance and repair of the sports complex. | responsive / responsible | B | be responsible for(~을 책임지다).
+With the _____ indicators looking slightly better than last quarter, consumer confidence is up a certain degree. | economic / economical | A | economic(경제의) indicators, economical은 '절약하는'.
+# 부사
+The Nova Vista Resort is _____ located, providing the best walking access to major tourist attractions, restaurants, and souvenir shops. | centrally / center / central / centered | A | be와 p.p. 사이 → 부사. centrally located(중심부에 위치한).
+Ashley Lee, the newly hired fashion editor, seemed _____ excited to be at Isaac Mizzoni's runway show, which featured the new line of clothes reflecting this year's trends. | truly / true / truthful / truthfulness | A | 형용사 excited를 꾸미는 부사.
+Primex Electronics is planning to launch more _____ priced products compared to those sold last year. | competitively / competitive / competed / competition | A | 분사 priced를 꾸미는 부사: competitively priced.
+Applicants applying to the degree program should arrange for at least three letters of recommendation to be sent _____ to the administration office. | directive / directing / directly / direction | C | 동사 be sent를 꾸미는 부사: sent directly to.
+To ensure that services are being performed to our high standards, Celebrity Cleaning, Inc.'s supervisors _____ check every jobsite they are in charge of. | period / periodic / periodical / periodically | D | 주어와 동사 사이 → 부사.
+Although Dr. Jenkins asserted his rights _____ to retain his experiment, the Tess Academy of Medical Science refused to fund him. | forced / forcing / forceful / forcefully | D | 완전한 문장(asserted his rights) 뒤 동사 수식 부사.
+Metropolitan Motor Inns are _____ located near over 20 major highways across the country. | consistently / heavily / frequently / conveniently | D | conveniently located(편리한 곳에 위치한).
+The receptionists at Cosa Vueno will distribute name tags and place cards to the participants _____ before the opening ceremony. | shorten / shorter / short / shortly | D | shortly before(~ 직전에).
+Because of the new censorship laws, alcoholic beverage advertisements are _____ ever shown in the media. | hard / harder / hardly / hardest | C | hardly ever(거의 ~않다).
+Due to the recent switched delivery incident, the manager's admonition lasted for _____ an hour. | variously / nearly / finely / openly | B | 숫자 표현 앞 nearly(거의).
+Before further investigation could be carried out, Mr. Kim had _____ been found guilty of misappropriating public funds. | later / already / soon / eventually | B | 완료시제 had p.p.와 어울리는 already.
+Icarus Airlines will not let you board a plane if you do not have an appropriate visa, which ends up being _____ inconvenient for some passengers. | extremely / extreme / extremes / extremist | A | 형용사 inconvenient를 꾸미는 부사.
+# 전치사
+Sales of the Antivirus 3.7 software have tripled _____ the last six months. | in / on / at / of | A | in(over) the last + 기간: 지난 ~ 동안(현재완료와 함께).
+Trains delayed by heavy snowfall in Minsk have been rescheduled to depart _____ the next three hours. | of / to / from / within | D | within + 기간: ~ 이내에.
+The first half of the Thompson Business School live meeting will be led _____ Irene McDonell later today. | up / by / on / as | B | 수동태 be led by + 행위자.
+_____ a close inspection, the technician was able to figure out the cause of the malfunction of the microwave oven. | Toward / Onto / Through / About | C | through(~을 통해서) 수단.
+_____ the extraordinary success of the publication Town & Around, we have been prompted to provide readers with an online version of magazine. | According to / Similarly / Unless / Due to | D | 원인 '~ 때문에' due to + 명사.
+Members of the jury are asked to complete questionnaires _____ the duration of the trial. | between / behind / upon / throughout | D | throughout + 기간: ~ 내내.
+People who are over 65 years old and are eligible for an age exemption should contact the town treasury _____ further instructions. | onto / within / along / for | D | 목적 '~을 위해' for further instructions.
+_____ the Great Little Trading Company, we value joint effort and strive to provide the best working conditions possible. | On / At / Of / To | B | 회사·장소 지점 at: 우리 회사에서는.
+Mr. Ford sent an e-mail requesting all staffers to register _____ one of our presentation skill sessions for free. | as / near / about / for | D | register for(~에 등록하다).
+_____ better warning systems at weather forecast stations, this year's tornado season has been the worst in decades. | Even if / While / Despite / Although | C | 명사구 앞 양보 전치사 Despite. 나머지는 접속사.
+The article in the Deccan Herald clearly stated that the cruise ship Blue Rush was not fully _____ international maritime safety regulations. | complied / complying / in compliance / compliant with | D | be compliant with(~을 준수하다). in compliance는 뒤에 with가 필요.
+The Web programmer position requires extensive computer experience _____ vast knowledge in a related field. | otherwise / in addition to / meanwhile / even though | B | 명사구 앞 전치사 in addition to(~ 외에도).
+# 동사
+If Mr. Albert _____ at the office on time, he could get his daily tasks done by the end of each day. | sent / arrived / delayed / examined | B | 자동사 arrive at(~에 도착하다).
+The manager posted a notice demanding that all staff members _____ in Wednesday's meeting. | arrive / attend / belong / participate | D | participate in. attend는 타동사라 in 없이 씀.
+All new workers can _____ in the computer programs during the next five days. | admit / apply / enroll / subscribe | C | enroll in(~에 등록하다).
+The manager finally decided to fire the salesman when he became _____ with a long-time client. | argue / argumentative / argumentatively / argument | B | become + 형용사 보어.
+The owner of the Blue Sky Restaurant was _____ that it had received a negative review in the local newspaper. | disappoint / disappointment / disappointed / disappointingly | C | 감정을 느끼는 사람 → p.p. disappointed.
+For our guests' convenience, a hotel manager is _____ at the front desk from 7:00 A.M. to midnight seven days a week. | probable / eligible / considerable / available | D | be available(이용 가능한, 응대 가능한).
+After our class, let's _____ our plan to study together for the midterm exams. | talk / speak / discuss / remark | C | 목적어를 바로 받는 타동사 discuss.
+The Harrison Corporation is pleased to _____ to you that your promotion has been approved. | tell / inform / convince / announce | D | announce (to 사람) that. tell·inform·convince는 사람 목적어를 바로 받음.
+SpeedMax Shipping _____ all clients that oversized or heavy items may require additional delivery time. | announces / explains / advises / introduces | C | advise + 사람 + that절. announce·explain은 to 사람.
+Visitors to the Donald Museum are prohibited _____ taking photographs or making video recordings of our exhibits. | by / away / under / from | D | prohibit A from -ing.
+We need to understand how they were able to replace the old system _____ a new one without losing any sales. | of / on / with / by | C | replace A with B.
+Some measures have been _____ by the National Bank of Pakistan to solve the liquidity problem in the banking sector. | had / played / given / taken | D | take measures(조치를 취하다)의 수동태.
+Mr. Johnson in Accounting _____ everyone in his department the e-mail he received from the vice president of the company. | spoke / received / announced / forwarded | D | 4형식 forward + 사람 + 사물(전달하다).
+After several requests, Luxar Incorporated will _____ the HR manager a company card but will hold him responsible if he loses it. | agree / grant / complete / arrange | B | 4형식 grant + 사람 + 사물(주다).
+This afternoon, I sent an e-mail _____ you with the attached invoice for the order. | to / by / at / with | A | send 사물 to 사람.
+Mr. Chang's report has _____ managers aware of hiring needs for the coming year. | made / become / brought / given | A | make + 목적어 + 형용사(aware).
+HDC Financial expects its employees _____ themselves in a professional manner when speaking with customers. | conduct / conductor / conducting / to conduct | D | expect + 목적어 + to V.
+Our online service _____ you to view your account, pay bills, and even transfer funds from one account to another. | allowance / allows / allowing / allowable | B | 주어 뒤 동사 자리, allow 목적어 to V.
+# 수 일치
+Application forms for the training seminar _____ to be submitted to the Personnel Department by the end of next month. | need / needs / to need / needing | A | 주어 forms(복수) → need.
+_____ advise companies to allocate costs for consumer security and to treat online privacy with the utmost importance. | Analysis / Analyze / Analyst / Analysts | D | 동사 advise(복수형) 앞 주어 → 복수 사람 명사.
+The customer service center should give written notice to customers within 15 days of the date the _____ is received. | complaint / complain / complains / complaining | A | the 뒤 명사, 단수 동사 is → complaint.
+Each of my colleagues _____ over 5 years of experience in computer systems and architectural design. | has / had / have / having | A | Each of + 복수 명사 → 단수 동사.
+A free bicycle lock is available to anyone who _____ our bike before July 1. | purchase / purchaser / purchases / purchasing | C | 선행사 anyone(단수) → purchases.
+Everyone in the company _____ that an opportunity like this doesn't come along very often. | realizing / realize / realizes / realization | C | Everyone은 단수 취급 → realizes.
+Only a small group of medical professionals in the country truly _____ how to diagnose and treat autism. | known / knows / know / knowing | B | 주어의 핵심은 a small group(단수) → knows.
+Even though the neighborhood looks small in size, a variety of businesses _____ interspersed throughout the area. | is / are / will / can | B | a variety of + 복수 명사 → 복수 동사 are.
+Solomon Brothers _____ a great reputation as a quality auto-service provider. | enjoying / enjoys / to enjoy / enjoy | B | 회사 이름은 단수 취급 → enjoys.
+# 태
+The personnel manager _____ company policies to the new members of the staff. | explaining / are being explained / had been explained / explained | D | 목적어(company policies)가 있으므로 능동태, 단수 주어.
+The staff will _____ the unused equipment and either dispose of it or donate it to charity. | collecting / collect / collection / be collected | B | 조동사 뒤 원형, 목적어가 있으므로 능동.
+Charlotte Foods _____ yesterday that it will release many new items in the coming year. | announcing / is announced / announced / have announced | C | yesterday → 과거시제, that절 목적어가 있어 능동.
+All orders for office supplies must be _____ to Ms. Weaton before 6 P.M. in order to receive the products the following day. | submitting / submitted / submit / submission | B | 주문서는 '제출되는' 것 → be submitted.
+The parameters of the project have to be completely _____ because we now have less time, money, and personnel. | revised / revising / revise / revises | A | have to be + p.p. 수동태.
+The payment of the most recent shipment is due and must _____ within a week. | received / to receive / receive / be received | D | 대금은 '받아지는' 것 → must be received.
+Our clients _____ given access to all of the appropriate information needed for them to make the best decisions possible. | is / have / are / being | C | 복수 주어 + be p.p. 수동태 → are given.
+All visitors _____ to report to the main concierge reception area in the new red-brick Millennium Building. | asks / asking / is asking / are asked | D | 방문객은 '요청받는' 것 → are asked to V.
+Employees are _____ to call Mr. Tomson in the Personnel Department a day in advance if they want to call in sick. | requiring / requirement / required / requires | C | be required to V(~하도록 요구되다).
+Industrial psychologists in the United States have become increasingly involved _____ the issue of flight safety. | in / with / from / by | A | be(become) involved in(~에 관여하다).
+It has been reported that HR Mortgage is closely _____ with the bank, which is under investigation. | associate / associating / associates / associated | D | be associated with(~와 관련되다).
+Any employees who are _____ in attending the business workshops should contact Mr. Besson, who is the chief of the Personnel Department. | enclosed / interested / hopeful / listed | B | be interested in(~에 관심이 있다).
+To be a member, you have to _____ by a current club member. | recommend / be recommended | B | by + 행위자 → 수동태.
+Contrary to our expectations, the unemployment rate _____ risen three quarters in a row. | has / was | A | rise는 자동사라 수동태 불가 → 현재완료 has risen.
+We _____ to receive your letter answering our advertisement for electric heaters and have enclosed with this letter a copy of our latest catalog. | pleased / are pleased | B | 감정: be pleased to V.
+All employees are strongly _____ to familiarize themselves with the new procedures manual as soon as they can. | encouraging / encouraged | B | be encouraged to V(~하도록 권장되다).
+Fortunately, it was not yet too late to correct the mistake before the price list _____ out. | sent / was sent | B | 가격표는 '보내지는' 것 → 수동태.
+All candidates are _____ to attend the orientation session, which will begin at 8 A.M. on Monday with a catered continental breakfast. | planning / planned | A | 지원자가 참석할 계획 → 능동 진행 are planning to V.
+A social event for residents of the community will _____ place Friday afternoon in our spacious activity room. | take / be taken | A | take place(열리다)는 수동태 불가.
+The Hannel Banquet Hall _____ for the September 12 employee appreciation dinner. | has reserved / has been reserved | B | 연회장은 '예약되는' 것, 뒤에 목적어 없음 → 수동태.
+Now that the capacity of the main memory storage of our computers _____, we expect a 15% increase in sales. | is enhancing / has been enhanced | B | 용량은 '향상되는' 것 → 수동태.
+Once we heard that the departing flight would _____ for several hours, we exercised by walking around the baggage claim area. | delay / be delayed | B | 비행기는 '지연되는' 것 → be delayed.
+He _____ by Advance Data Technology, Inc., but the firm went bankrupt early in December, leaving him jobless. | hired / was hired | B | by + 행위자, 그는 '고용된' 것 → 수동태.
+The general manager was quite impressed when he _____ the improved production at the assembly lines. | saw / was seen | A | 목적어가 있으므로 능동태 saw.
+One of the biggest complaints we received from our survey _____ that customers do not like to wait for their deliveries. | was / has | A | One of ~ 단수 주어 + be + that절 보어.
+Product competitiveness is the most important aspect that the Sales Department _____ its attention on in recent months. | is concentrated / has been concentrating | B | 목적어 its attention이 있어 능동, in recent months → 현재완료 진행.
+If Mr. Lee _____ for the job at the accounting firm, he is likely to get it because he is well-qualified. | applies / is applied | A | apply for는 자동사 표현 → 능동.
+# 시제
+It only _____ a few months for large-scale layoffs to seriously impact a company. | has taken / has been taking / takes / is taking | C | 일반적인 사실 → 현재시제.
+The board of directors and management _____ sometime next week to talk about the restoration of the IMK Building. | will convene / convened / to convene / convening | A | next week → 미래시제.
+The CEO and many other executives recently _____ a one-month tour of their new satellite offices in Europe. | will conduct / to conduct / conducted / conduct | C | recently → 과거(또는 현재완료).
+The product development team _____ the feasibility of new ideas at the moment. | discussing / to discuss / is discussing / discusses | C | at the moment → 현재진행.
+We are pleased to announce that Ms. Kate, the new vice president, _____ her position on November 1. | has been starting / will be starting / is started / is being started | B | 앞으로의 날짜 → 미래진행.
+Mr. Yoon _____ from jet lag when he returned on Friday, so the meeting has been postponed until next week. | suffers / will suffer / will have suffered / was suffering | D | 과거 시점(when he returned)에 진행 중 → 과거진행.
+Many employees at Central Waste Removal _____ an important part of the service industry in this community for the last ten years. | will be / shall be / are / have been | D | for the last ten years → 현재완료.
+Before the workers arrived at the construction site, the materials _____. | are disappearing / will have disappeared / disappear / had disappeared | D | 과거(arrived)보다 앞선 일 → 과거완료.
+By the time the Town Village Center store opens, hundred of customers _____ for store membership cards. | will have signed up / will be signed up / signed up / sign up | A | By the time + 현재(미래 대용) → 미래완료.
+Mr. Raymond wasn't able to attend the annual staff meeting and requested that the minutes _____ to his office. | send / be sent / had sent / has been sent | B | 요청 동사 request that + (should) 동사원형, 회의록은 '보내지는' 것 → be sent.
+It is _____ that every applicant submit a résumé promptly to the Human Resources Department. | necessity / necessitate / necessary / necessarily | C | It is necessary that + (should) 동사원형.
+The marketing director asked that the consulting firm _____ the data and report on the most promising market segments. | analyzed / analysis / analytical / analyze | D | ask that + (should) 동사원형.
+Pat Louis usually _____ out at a fitness club with his wife whenever he has time. | works / worked | A | usually, whenever he has → 습관은 현재시제.
+High-quality laser printers _____ to gain popularity a year ago. | started / have started | A | a year ago → 과거시제(현재완료 불가).
+As soon as they _____ packing, they will move into the house. | have finished / will finish | A | 시간 부사절에서는 미래 대신 현재(완료).
+Due to recent networking problems, repairs _____ to our servers tomorrow between 2 P.M. and 4 P.M. | will be made / has been made | A | tomorrow → 미래, 수리는 '되는' 것 → will be made.
+Next month, our marketing division _____ to a new office with ample space. | will relocate / relocated | A | Next month → 미래시제.
+The recent increase in accidents means that safety inspections _____ increased over the next two weeks. | had to be / will have to be | B | over the next two weeks → 미래.
+Mr. Phoenix _____ as chief financial officer at Grobal Network Inc. for the last 10 years. | served / has served | B | for the last 10 years → 현재완료.
+It is important that all staff members of the sales team _____ today's meeting. | attend / attended | A | It is important that + (should) 동사원형.
+Sales of Keen Rock products _____ substantially in the past year. | was increased / have increased | B | 주어 Sales(복수), increase는 자동사, in the past year → 현재완료.
+Jane _____ a formal contract to hire Ms. Bork as an assistant to help her work last week. | signed / has signed | A | last week → 과거시제.
+Before he left the company, Mr. Letscher _____ a suitable replacement to fill his position. | had hired / will hire | A | 과거(left)보다 먼저 → 과거완료.
+Edward Duran _____ sports articles for several magazines and newspapers until his retirement last year. | writes / wrote | B | until ~ last year → 과거시제.
+The president will talk about it at the conference when our clients _____ this afternoon. | arrive / will arrive | A | 시간 부사절 when → 현재시제가 미래 대신.
+Mr. Wilson requests that this month's sales report _____ by the end of the month. | submits / be submitted | B | request that + (should) 동사원형, 보고서는 '제출되는' 것.
+After the current year, the automobile manufacturer _____ manufacturing all four-door sedans and introduce a new line of sports cars. | will discontinue / discontinued | A | After the current year, 뒤 introduce(원형) → 미래 will.
+# to부정사
+The budget changes are unlikely _____ by the board of directors. | to pass / to be passed / passing / by passing | B | be unlikely to V, 예산안은 '통과되는' 것 → to be passed.
+The sales manager promised _____ sales volume by more than 50%. | increasing / to increase / to increasing / increases | B | promise + to V.
+The reasonable price of our LCD monitor encourages customers _____ our products. | buy / to buy / buying / bought | B | encourage + 목적어 + to V.
+In order to _____ how the company operates, employees should have some knowledge of the management structure. | understand / understanding / understandable / understood | A | in order to + 동사원형.
+Chris Cunningham, the vice president of Hanson Motors, will soon have a chance _____ the new branch offices in the Middle East. | to visit / visiting / visit / to visiting | A | a chance to V(~할 기회).
+The president would like all staff members _____ together to develop innovative strategies. | works / be working / to work / will work | C | would like + 목적어 + to V.
+Our company policy requires employees _____ in accordance with federal safety regulations at all times. | acting / acted / are acting / to act | D | require + 목적어 + to V.
+Job descriptions enable both prospective and current employees _____ what is expected of them. | of knowing / know / and know / to know | D | enable + 목적어 + to V.
+When you call an airline _____ find out a flight's departure time, make sure to have the flight number at hand. | for / so / to / when | C | 목적 '~하기 위해' to V.
+The right _____ bail is a constitutional right of the court, especially in cases where a judge considers the accused unfit to make rational decisions. | refuse / to refuse / refusing / refused | B | the right to V(~할 권리).
+To fully _____ our overseas clients, the Green Hotel is providing free international calls to Europe and Asia for all guests. | accommodate / accommodation / accommodates / accommodating | A | To + (부사) + 동사원형.
+The salespeople do not want long breaks during the brainstorming sessions, so they often order lunch _____ delivered. | will be / to be / has been / was | B | order + 목적어 + to be p.p.
+# 동명사
+Ziatech has been working continuously on _____ new ways to synthesize chemical products. | development / developing / develop / developed | B | 전치사 뒤, 목적어(new ways)를 가지므로 동명사.
+Mr. Turner suggested _____ until midnight in order to get the project done by the deadline. | working / to work / worked / of working | A | suggest + -ing.
+The hotel policy requires that all restaurant workers put on hats and wash their hands before _____ the kitchen and food storage rooms. | to enter / enter / entered / entering | D | 전치사 before + 동명사.
+_____ a balance between state general fund allocations and student tuition is an ongoing challenge and one of our most important responsibilities. | Maintain / Maintenance / Maintaining / Maintained | C | 주어 자리, 목적어(a balance)를 가지므로 동명사.
+The Greensboro National Museum has increased its visitor traffic by _____ updating its Web site. | regular / regularity / regularize / regularly | D | 동명사 updating을 꾸미는 부사.
+Mr. Roberts is an amateur writer who enjoys spending his free time _____ novels. | composes / composed / composing / composer | C | spend + 시간 + -ing.
+Telecommunication companies cannot change contracts without first _____ customers. | notifies / notified / notifying / notification | C | without + 동명사, 목적어 customers.
+Safety protocols at the Vector power plant were modified last month in order to _____ with new standards. | comply / compliance / complying / complied | A | in order to + 동사원형.
+By introducing up-to-date equipment and technology, GoodFuels has shown its commitment to _____ the risk of radiation leaks at all nuclear power plants. | lower / low / lowered / lowering | D | commitment to + -ing(to는 전치사).
+In addition to _____ the company's budget, Mr. Washock organizes a number of meetings with local subcontractors. | manage / manages / manageable / managing | D | in addition to + -ing(to는 전치사).
+Tony Goldwyn, the CEO of Power Electronics, is eagerly awaiting _____ reports from all divisions. | earn / earned / to earn / earnings | D | earnings reports(실적 보고서) 복합명사.
+Because of Mike Waters's success in _____ the new company divisions, management has decided to hire him as a full-time consultant. | organization / organizer / organize / organizing | D | 전치사 in 뒤, 목적어를 가지므로 동명사.
+# 분사
+Advanced Data Technology has a large number of highly _____ researchers in the engineering field. | experienced / experiencing / experience / experiences | A | highly experienced(경험이 많은).
+The CEO found the analysis of the financial report which is presented by the head of management _____. | satisfy / to satisfy / satisfying / satisfied | C | 분석이 만족을 '주는' 것 → 현재분사 satisfying(목적격 보어).
+In a _____ interview with reporter Harold Gilliam, world-famous actress Michelle Beasley spoke candidly about the emptiness of fame in the entertainment industry. | fascinating / fascinate / fascination / fascinated | A | 인터뷰가 흥미를 '주는' 것 → fascinating.
+The funds _____ by the community will be used to refurbish a number of the exhibits within the museum. | donate / donated / donating / donation | B | 기금은 '기부된' 것, 뒤에 by → 과거분사.
+We offer flexible program formats to fit the needs of individuals or groups of professionals _____ the class. | attends / attended / attending / attendance | C | 전문가들이 수업에 '참석하는' 것, 목적어 the class → 현재분사.
+The airline is not responsible for any lost jewelry or cash _____ in checked or unchecked luggage. | containing / container / contain / contained | D | 보석·현금은 가방 속에 '담긴' 것 → contained.
+When _____ the new contract on Thursday, we need to keep in mind the terms and conditions and copy the old contract just in case. | renegotiate / to renegotiate / renegotiated / renegotiating | D | 접속사 + 분사구문, 목적어가 있으므로 능동 -ing.
+The International Monetary Fund was established to provide loans to countries having temporary difficulties _____ their financial obligations to other countries. | to meet / meeting / met / meet | B | have difficulty(difficulties) (in) -ing.
+_____ in 1971, the Bluewave Company employs over 31,000 employees in six countries. | Founded / Founding / Been founded / Having founded | A | 회사는 '설립된' 것 → 과거분사 분사구문.
+As _____ at the meeting this afternoon, we will launch the new product no later than May 8. | discuss / discussion / discussing / discussed | D | as discussed(논의된 대로).
+Management has been _____ employees in the Marketing Department to come up with good ideas for the new project. | encourage / encouraged / encouraging / encouragement | C | 목적어 employees가 있으므로 능동 진행 has been encouraging.
+The first year's sales of the new refrigerator were so _____ that the company made a decision to withdraw the model from the market. | discouraging / discourage / discouraged / discouragingly | A | 판매 실적이 실망을 '주는' 것 → discouraging.
+# 등위·상관 접속사
+Mr. Lee almost always goes to meetings late, _____ he doesn't seem to care much about it. | and / or / which / although | A | 두 절을 순접으로 잇는 and.
+Both the press _____ the local community enthusiastically applauded the governor's new policy on supporting the old. | but / or / nor / and | D | both A and B.
+If you have not yet renewed your subscription to our monthly magazine, you should _____ sign up online today or visit the nearest distribution center in person. | neither / either / yet / nor | B | either A or B.
+The weather forecaster today said there was a 60-percent chance of rain, _____ in fact, the temperature remained high all day with clear skies. | and / or / but / if | C | 예보와 반대 결과 → 역접 but.
+Withdrawals over $1,000 a day must be signed by _____ the account holder and the authorized signatory. | both / whether / either / not only | A | both A and B.
+Juno Apartment Complex security officers not only frequently monitor the resident parking area _____ ticket unidentified vehicles in the area. | therefore / and then / however / but also | D | not only A but also B.
+New employees receive a benefits package offering _____ health and dental insurance or health and vision insurance. | either / not only / both / whether | A | either A or B.
+Maria really likes her job at the shoe store, _____ she wishes that it could be more exciting. | and / so / but / then | C | 좋아하지만 더 재미있길 바람 → 역접 but.
+The stock market across Asia remains stable compared to that of last month, _____ all is not as it seems. | but / also / nor / despite | A | 안정적이지만 보이는 것과 다름 → but.
+Coachella Valley Music Festival tickets _____ the performers' albums are on sale at the Columbus Civic Center box office. | either / and / that / so | B | 명사 A and B가 복수 주어(are).
+Diane Nicholls was offered the international marketing job last week _____ has still not responded. | although / but / unless / nor | B | 주어가 같은 두 동사구를 역접으로 → but.
+Please indicate on the envelope whether you would prefer regular _____ deluxe photo processing as well as the size of the prints for each photograph. | nor / so / or / and | C | whether A or B.
+# 관계대명사
+The bus line, _____ has been operating since last week, stops at each bus stop every 7 minutes. | which / whom / who / what | A | 사물 선행사 + 콤마 + 주격 → which.
+Subscribers _____ are experiencing IPTV connection problems should call the help desk, which is available around the clock. | which / who / what / whose | B | 사람 선행사 + 주격 → who.
+Trevor Satchell, _____ shareholders have expressed concern about the financial crisis, has postponed the quarterly meeting on stockholder equity until next week. | whatever / whose / which / who | B | 뒤에 명사 shareholders + 완전한 절 → 소유격 whose.
+The seminar will examine the many factors _____ affect the costs of raw materials in the automotive industry. | that / where / who / what | A | 사물 선행사 + 주격 → that.
+All advertisements must arrive a minimum of 15 days prior to the release date of the issue in _____ you expect it to be displayed. | who / which / that / what | B | 전치사 + 관계대명사: in which. that은 전치사 뒤에 못 씀.
+Delly Catering Service, a catering company _____ the region for ten years, is currently offering a 30-percent discount for any events in the area. | serve / serving / served / to serve | B | 회사가 지역에 '서비스하는' 것, 목적어 the region → 현재분사.
+Employees should report to the boardroom at 7:30 A.M., after _____ there will be a short information session to introduce new employees and to review policies. | while / which / where / what | B | 전치사 after + 관계대명사 which(= 7:30 A.M.).
+The personnel change form includes a section for those employees _____ personal status has changed. | whom / which / that / whose | D | 뒤에 명사 personal status → 소유격 whose.
+Unfortunately, after some discussion, it seems that there are _____ will probably not respect the accountant's decision. | those who / whatever / of which / of whom | A | there are + 주어 those who ~ : ~하는 사람들이 있다.
+The Nutty Company apologizes for any problems _____ by the noise from the construction on the second floor. | cause / causes / causing / caused | D | 문제는 '야기된' 것, 뒤에 by → 과거분사.
+Attach the shipping label _____ with your original order if you wish to get a refund. | provides / provided / is provided / providing | B | 라벨은 '제공된' 것 → 과거분사.
+A hotel in Miami decided to offer free movie tickets to customers _____ longer than one week. | will stay / stayed / have stayed / staying | D | 고객이 '머무는' 것 → 현재분사 staying.
+# 명사절 접속사
+We ask _____ you please refrain from eating food and drinking beverages in the meeting room. | that / so that / what / unless | A | ask의 목적어인 완전한 절 → that.
+Whether you work in our stores, corporate offices, or distribution centers, there is no limit on _____ you can achieve at the IMP Group. | that / how / what / whoever | C | 전치사 뒤, achieve의 목적어가 빠진 불완전한 절 → what.
+_____ clients retain a company's services will depend more on the quality of help the company provides than on its fees. | Which / Whether / Whoever / Although | B | 주어 자리 명사절, 완전한 절 + '~인지' → Whether.
+Please be advised _____ we wish to place an order with your company for five color printers for our office. | that / what / which / whom | A | be advised that + 완전한 절.
+Comfort Airline wishes to inform customers _____ there will be limited service from now until January 1 due to scheduled repairs. | this / these / what / that | D | inform 사람 that + 완전한 절.
+Government officials quarreled over _____ or not to pass the bill. | whether / when / and / that | A | whether or not to V.
+Customers should be careful because computer software products are not refundable, _____ opened or not. | neither / whether / unless / besides | B | whether ~ or not(~이든 아니든).
+To compete effectively, the company should be aware of _____ competitors in the industry are trying to accomplish. | that / whether / what / how | C | accomplish의 목적어가 빠진 불완전한 절 → what.
+A nationwide survey suggests _____ the government has lost the battle to win the hearts and minds of the Iraqi people. | if / on / that / for | C | suggest의 목적어인 완전한 절 → that.
+You can enroll in next week's workshop on expanding market share, _____ you are a new employee or a current staff member. | between / neither / nor / whether | D | whether A or B(A이든 B이든).
+Customers are invited to tour the Birmingham factory to see _____ our office furniture is made. | whom / during / about / how | D | 완전한 절 + '어떻게 만들어지는지' → how.
+It is not yet clear how _____ Ms. Harper was in her presentation to the Walton Motors executives. | persuade / persuasiveness / to persuade / persuasive | D | how + 형용사 + 주어 + 동사(be동사의 보어).
+# 부사절 접속사
+No orders of any kind are processed _____ we have your final approval and the inventory is verified. | until / even / just / which | A | ~할 때까지 → until.
+Ben Gardiner was employed as a replacement for the former sales representative _____ he was the most qualified for the job. | until / because / not only / so that | B | 이유 → because.
+_____ customers may be contacted by several service providers, there is no requirement that they respond to any solicitation that they may receive. | Anyone / Something / Although / Whenever | C | 양보 → Although.
+I didn't know that Julie was married _____ she seldom talks about herself. | between / unlike / so that / since | D | 이유 → since.
+Shock Snow Boarding employees are asked to work overtime during the winter months _____ manufacturing orders usually surge during this time. | as / if / once / whether | A | 이유 → as.
+_____ often a person visits the Tunnel Museum, there is always some new exhibit to attract the viewer's interest. | Whichever / Whenever / However / Whomever | C | However + 부사(often) + 주어 + 동사: 아무리 ~해도.
+It will be easier to place an order for office supplies _____ Office Max starts offering an online payment option on its Web site. | instead / after / during / beyond | B | 뒤에 절 → 접속사 after. during·beyond는 전치사.
+_____ Mr. Harley has not yet finished preparing his presentation, he will complete it in time to lead the monthly sales meeting. | In order that / Even though / When / Until | B | 양보 → Even though.
+If the language courses you've signed up for are not recorded correctly on our electronic register, please contact us _____ we may rectify the error. | so that / if / which / due to | A | 목적 → so that + 주어 + may.
+Electricity use during peak hours has declined 4% in the six months _____ customers began receiving monthly statements illustrating their time-of-day consumption patterns. | despite / since / even / besides | B | 현재완료 + since + 과거: ~ 이후로.
+Marissa was assigned to monitor the operations of the Taiwan headquarters in Taipei _____ the regional director went on a business trip to India. | due to / while / once / except for | B | ~하는 동안 → while.
+It is mandatory for employees to take 15-minute breaks every three hours, _____ busy they are. | no matter how / so far as / nevertheless / in order that | A | no matter how + 형용사 + 주어 + 동사: 아무리 ~해도.
+# 비교급
+We ensure that our customers' sensitive financial data is more _____ than ever before. | secure / securer / security / securely | A | be동사 보어, more + 원급 형용사.
+In the third quarter of the fiscal year, the Franklin Corporation succeeded in reaching sales figures that were _____ than average. | high / highest / highly / higher | D | than → 비교급 higher.
+Health insurance premiums rose _____ faster than earnings over the last five years. | many / more / most / much | D | 비교급 강조 much.
+The new innovative diesel engine works _____ than the engines of other companies. | quiet / quietly / more quiet / more quietly | D | 자동사 works 수식 부사 + than → more quietly.
+According to company insiders, the financial condition of Manutek, Inc. is _____ than recent news reports have indicated. | weaker / weak / weakest / weakness | A | than → 비교급 weaker.
+The Peach Health Medical Center offers the most _____ cancer research facilities in the country. | comprehend / comprehension / comprehensive / comprehensively | C | the most + 형용사 + 명사.
+Montaz Motorcycles wants to make the partnership between the Product and Research departments _____. | strength / strengthens / stronger / strengthening | C | make + 목적어 + 형용사(비교급) 보어.
+For consumers, the prime advantage of Internet telephones is that they are _____ cheaper than conventional phone service. | even / many / that / very | A | 비교급 강조 even. very는 비교급을 꾸미지 못함.
+If your service is not as _____ as your competitors, you will lose many valued customers. | reliably / reliant / reliability / reliable | D | as + 원급 + as, be동사 보어 → 형용사.
+The sooner the building is finished, _____ the companies will be able to open their new offices. | quickly / the faster / the better / soon | B | the 비교급, the 비교급. 의미상 '더 빨리' the faster.
+Department managers submit expense reports directly to Marc Platt _____ than to their assistants. | few / most / less / rather | D | A rather than B(B라기보다 A).
+Our Allegro office earned the _____ ratings for customer satisfaction in a recent corporate survey. | higher / highest / more highly / most highly | B | the + 최상급 형용사 + 명사.
+# 가정법
+If procedures had been taken to break up the monopoly, the competition certainly _____. | had eliminated / eliminates / would have been eliminated / would eliminate | C | 가정법 과거완료: If had p.p., would have p.p. 경쟁은 '제거되는' 것 → 수동.
+Should our Invoicing Department _____ any difficulties, please call me. | had experienced / experiences / experience / experiencing | C | If 생략 도치: Should + 주어 + 동사원형.
+_____ the vacuum cleaner not work properly, please contact our customer service center, and we'll exchange it for another or refund your money. | Won't / Can / Might / Should | D | If 생략 도치: Should + 주어 + 동사원형.
+If the features of our product were emphasized in our advertisement, customers _____ our products much more than they do now. | would buy / bought / have bought / buy | A | 가정법 과거: If 과거, would + 동사원형.
+If the company _____ its interviews last month, it would have likely filled the position. | conducting / had conducted / will be conducting / would conduct | B | 가정법 과거완료: If had p.p., would have p.p.
+If drinking water _____ the standards of quality set by the law, that means the water is considered safe and drinkable. | meet / to meet / had met / meets | D | 일반 조건문(사실), 단수 주어 → meets.
+</script>
+
+<script>
+{
+const APPVER='20261215090907',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
+  const m=h.match(/const APPVER='(\d+)'/);
+  if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
+}).catch(()=>{});
+
+const RULES={
+'명사':['관사(a/the)·소유격(our, Mr. Kim\'s)·형용사 <b>뒤</b>, 전치사 <b>뒤</b> → <b>명사</b> 자리 <em>the ___ of / for ___</em>',
+ '주어·목적어 자리도 <b>명사</b>. 동사가 복수형이면 <b>복수 명사</b> <em>___ have been sent → Invitations</em>',
+ '하는 주체가 사람이면 <b>사람 명사</b>(-er, -or, -ant, -ee), 일·행위면 -tion, -ment <em>등록하는 건 attendees</em>',
+ '셀 수 있는 명사 단수에는 a/an이 꼭 붙는다. 없으면 복수형이나 셀 수 없는 명사',
+ '<b>복합명사</b>는 통째로: safety regulations, office supplies, registration process'],
+'대명사':['명사 <b>앞</b> → 소유격(their), 동사·전치사 <b>뒤</b> → 목적격(them), 동사 앞 주어 → 주격(they)',
+ '주어와 목적어가 같은 사람 → <b>재귀대명사</b>(themselves). by oneself = 혼자서',
+ '앞 명사를 다시 받을 때 단수 → that, 복수 → those. <b>those who</b> ~ = ~하는 사람들',
+ 'each/every/another + <b>단수</b>명사, all/most/other + <b>복수</b>·불가산 명사'],
+'형용사':['명사 <b>바로 앞</b> → <b>형용사</b> <em>a ___ increase</em>',
+ 'be·become·remain·seem <b>뒤</b>(보어) → <b>형용사</b> <em>remain calm</em>',
+ 'make·keep·find + 목적어 + <b>형용사</b> <em>keep the room clean</em>',
+ 'many·few + 복수 명사, much·little + 셀 수 없는 명사'],
+'부사':['문장이 이미 완성돼 있으면 빈칸은 덧붙는 <b>부사</b> <em>has ___ improved</em>',
+ 'be와 -ing/p.p. 사이, have와 p.p. 사이 → <b>부사</b>',
+ '형용사·다른 부사 앞 → <b>부사</b> <em>highly qualified</em>',
+ '뜻으로 고르는 부사: already(벌써, 완료형), still(아직, 부정문 앞), yet(아직, 부정문 끝), recently(최근, 과거·현재완료)'],
+'전치사':['빈칸 뒤에 <b>명사만</b> 오면 전치사, <b>주어+동사</b>가 오면 접속사',
+ '시간: at 시각, on 날짜·요일, in 월·연도',
+ 'by(그때까지 <b>완료</b>) / until(그때까지 <b>계속</b>), for + 숫자 기간 / during + 행사·기간 명사, within(~ 이내)',
+ '덩어리로: in charge of, according to, due to, because of, despite, in addition to'],
+'동사':['문장의 동사 자리에는 시제가 있는 동사. -ing, to V 혼자서는 동사 자리에 못 온다',
+ 'send·give·offer <b>사물 to 사람</b>, provide·supply <b>사람 with 사물</b>',
+ 'ask·encourage·allow·require + 목적어 + <b>to V</b>, make·let·have + 목적어 + <b>동사원형</b>',
+ '뒤에 바로 목적어를 못 받는 동사: respond to, reply to, comply with, refer to'],
+'수 일치':['주어의 <b>핵심 명사</b>만 보고 수를 맞춘다. 전치사구(of ~)·관계사절(who ~)은 지우고 본다',
+ 'each·every·one of ~ → <b>단수</b> 동사, a number of → <b>복수</b>, the number of → <b>단수</b>',
+ '주격 관계대명사(who/which/that) 뒤 동사는 <b>앞 명사</b>에 맞춘다',
+ '-ing·to V·명사절이 주어면 <b>단수</b>'],
+'태':['빈칸 뒤에 <b>목적어가 있으면 능동</b>, <b>없으면 수동</b>(be + p.p.)',
+ '주어가 행동을 <b>받는</b> 쪽(제품·보고서·회의)이면 수동 <em>The report was submitted</em>',
+ '수동 + to V: be asked / encouraged / required / expected <b>to V</b>',
+ '감정 동사는 사람이 느끼면 <b>p.p.</b>(be pleased, be satisfied)'],
+'시제':['yesterday, last ~, ~ ago → <b>과거</b>',
+ 'since, for + 기간, so far, recently → <b>현재완료</b>(have p.p.)',
+ 'next ~, tomorrow, soon, over the next ~ → <b>미래</b>(will)',
+ '시간·조건 접속사(when, if, once, as soon as) 뒤에서는 미래 대신 <b>현재</b>',
+ 'by the time + 과거 → <b>과거완료</b>(had p.p.), by the time + 현재 → <b>미래완료</b>'],
+'to부정사':['want·plan·decide·hope·agree·expect·fail + <b>to V</b>',
+ '명사 뒤에서 꾸밈: a chance / ability / plan / effort <b>to V</b>',
+ '"~하기 위해서" = <b>to V</b> / in order to V',
+ 'be able / likely / eager / pleased <b>to V</b>'],
+'동명사':['전치사 <b>뒤</b> → <b>동명사(-ing)</b> <em>without ___ customers → notifying</em>',
+ 'enjoy·consider·avoid·suggest·finish·recommend + <b>-ing</b>',
+ '여기 to는 전치사: look forward to <b>-ing</b>, be committed to <b>-ing</b>, object to <b>-ing</b>',
+ '동명사는 뒤에 <b>목적어</b>를 바로 받는다. 목적어가 있으면 명사형(-tion)이 아니라 -ing'],
+'분사':['명사를 꾸밀 때 그 명사가 <b>하는</b> 쪽이면 -ing, <b>당하는</b> 쪽이면 p.p. <em>rising costs / attached file</em>',
+ '감정: 사람이 느끼면 <b>p.p.</b>(interested), 사물이 일으키면 <b>-ing</b>(interesting)',
+ '분사구문(콤마 앞): 주절 주어가 하는 쪽이면 -ing, 당하는 쪽이면 p.p. <em>Founded in 1971, the company …</em>',
+ '빈칸 뒤에 목적어가 있으면 <b>-ing</b>'],
+'등위·상관 접속사':['and 추가, but·yet 반대, or 선택, so 결과',
+ '짝 단어를 찾는다: both A <b>and</b> B, either A <b>or</b> B, neither A <b>nor</b> B, not only A <b>but (also)</b> B',
+ 'A와 B는 <b>같은 형태</b>(명사-명사, 동사-동사)'],
+'관계대명사':['앞 명사가 사람 → who, 사물 → which, 둘 다 → that',
+ '빈칸 뒤에 <b>동사</b> → 주격(who/which), 뒤에 <b>주어+동사</b>인데 목적어가 빠짐 → 목적격(whom/which)',
+ '빈칸 뒤에 <b>명사+동사</b>로 완전한 문장 → <b>whose</b>',
+ '콤마 뒤·전치사 뒤에는 that 못 씀. 앞에 명사가 있으면 what 못 씀'],
+'명사절 접속사':['동사의 목적어·주어 자리에 문장이 들어가면 <b>명사절 접속사</b>',
+ '뒤 문장이 <b>완전</b> + 확실한 내용 → <b>that</b>, "~인지" → <b>whether / if</b>',
+ '뒤 문장이 <b>불완전</b>(주어나 목적어 빠짐) → <b>what</b>',
+ '뜻이 필요하면 의문사: who, when, where, how'],
+'부사절 접속사':['이유 because·since, 양보 although·even though, 조건 if·unless·once, 시간 when·while·until·before, 목적 so that',
+ '빈칸 뒤 <b>주어+동사</b> → 접속사, <b>명사만</b> → 전치사(because of, despite, during)',
+ 'unless = if ~ not'],
+'비교급':['<b>than</b>이 보이면 비교급(-er / more). 강조는 much·far·even (very는 안 됨)',
+ 'the + <b>최상급</b> + of / in / among, ever',
+ 'as ___ as 사이는 <b>원급</b>. 동사를 꾸미면 부사, be 뒤면 형용사',
+ 'the 비교급 ~, the 비교급 ~ (~할수록 더 ~하다)'],
+'가정법':['If + <b>과거</b>, would/could + 동사원형 → 지금 사실과 반대',
+ 'If + <b>had p.p.</b>, would have p.p. → 과거 사실과 반대',
+ 'If를 빼고 뒤집기: <b>Had</b> + 주어 + p.p., <b>Should</b> + 주어 + 동사원형',
+ '실제로 일어날 수 있는 조건: If + 현재, will / 명령문']
+};
+
+const L='ABCD',KEY='toeic-learn-v1';
+const bank=[];let unit='';
+for(const line of document.getElementById('bank').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('# ')){unit=t.slice(2);continue}
+  const [q,o,a,e]=t.split(' | ');
+  bank.push({id:bank.length,unit,q,o:o.split(' / '),a:L.indexOf(a.trim()),e});
+}
+const N=bank.length,UNITS=[...new Set(bank.map(b=>b.unit))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+// 기록: st.r[문제번호] = 2 바로 이해 / 1 힌트로 해결 / 0 다시 볼 문제
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||typeof st.r!=='object')st={r:{},s:null};
+for(const k of Object.keys(st.r))if(!(k<N))delete st.r[k];
+if(st.s&&!(Array.isArray(st.s.ids)&&st.s.ids.every(i=>i<N)))st.s=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const app=document.getElementById('app');
+const LABEL=['다시 볼 문제','힌트로 해결','바로 이해'];
+
+// 해설에 나온 영어 단어 중 문장에 있는 것 = 단서
+const norm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
+function clueIdx(b){
+  const words=b.q.split(/\s+/),blank=words.findIndex(w=>w.includes('_____'));
+  const optW=new Set(b.o.join(' ').split(/\s+/).map(norm));
+  const toks=[...new Set((b.e.match(/[A-Za-z][A-Za-z']*/g)||[]).map(norm))].filter(t=>t.length>=2&&!optW.has(t)&&!['v','pp','sb','sth','ing'].includes(t));
+  const hit=new Set();
+  words.forEach((w,i)=>{if(i===blank)return;const n=norm(w);if(!n)return;
+    for(const t of toks){
+      const m=n===t||(t.length>=4&&n.length<=t.length+4&&n.startsWith(t.replace(/e$/,'')));
+      if(m&&(t.length>3||Math.abs(i-blank)<=3)){hit.add(i);break}
+    }});
+  return {words,blank,hit};
+}
+function stemHTML(b,showClue,done){
+  const {words,blank,hit}=clueIdx(b);
+  const near=new Set(hit.size?[]:[blank-1,blank+1]);
+  return words.map((w,i)=>{
+    if(i===blank){const [pre,post]=w.split('_____');return esc(pre)+(done?`<u class="fill">${esc(b.o[b.a])}</u>`:'<u>&nbsp;</u>')+esc(post)}
+    if(showClue&&hit.has(i))return `<mark>${esc(w)}</mark>`;
+    if(showClue&&near.has(i))return `<span class="near">${esc(w)}</span>`;
+    return esc(w)}).join(' ');
+}
+// 보기가 같은 단어의 변형인지(품사·형태 문제) 뜻으로 고르는 문제인지
+function kind(b){
+  const f=b.o.map(o=>o.toLowerCase().split(' ').pop());
+  const base=f[0].slice(0,4);
+  return f.filter(x=>x.slice(0,4)===base).length>=Math.min(3,f.length)
+    ?'보기가 같은 단어의 변형입니다. 뜻보다 <b>빈칸의 자리(품사·형태)</b>부터 정하세요.'
+    :'보기의 뜻이 서로 다릅니다. 표시된 단어와 <b>짝이 맞는 것</b>, 문장 뜻에 맞는 것을 고르세요.';
+}
+function masked(b){
+  const ans=b.o[b.a];
+  return esc(b.e).replace(new RegExp('(^|[^A-Za-z])('+reEsc(esc(ans))+')(?![A-Za-z])','gi'),'$1□□□');
+}
+const rulesHTML=u=>`<ol>${(RULES[u]||[]).map(r=>`<li>${r}</li>`).join('')}</ol>`;
+function counts(ids){const c=[0,0,0,0];for(const i of ids){const r=st.r[i];c[r===undefined?3:r]++}return c}
+const meter=(c,n)=>`<div class="meter">${[2,1,0].map(k=>`<i class="m${k}" style="width:${c[k]/n*100}%"></i>`).join('')}</div>`;
+
+function home(){
+  st.s=null;save();
+  const all=counts(bank.map(b=>b.id)),redo=bank.filter(b=>st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id);
+  app.innerHTML=`<ol class="steps">
+    <li><b>1. 규칙 보기</b>단원마다 답을 정하는 규칙 3~5개를 먼저 봅니다.</li>
+    <li><b>2. 단서로 풀기</b>막히면 단서 보기 → 규칙 힌트 순서로 엽니다. 틀려도 한 번 더 고를 수 있습니다.</li>
+    <li><b>3. 이유 확인</b>풀고 나면 왜 그 답인지 봅니다. 헷갈린 문제는 따로 모아 다시 풉니다.</li></ol>
+  <h2>단원 고르기</h2>
+  <p class="legend"><span><i class="m2"></i>바로 이해 ${all[2]}</span><span><i class="m1"></i>힌트로 해결 ${all[1]}</span><span><i class="m0"></i>다시 볼 문제 ${all[0]}</span><span>안 푼 문제 ${all[3]} / 전체 ${N}</span></p>
+  <div class="units">${UNITS.map((u,k)=>{const ids=bank.filter(b=>b.unit===u).map(b=>b.id),c=counts(ids);
+    return `<button class="unit" data-u="${k}"><strong>${k+1}. ${esc(u)}</strong>${meter(c,ids.length)}<small>${ids.length}문제 · 바로 이해 ${c[2]}${c[0]+c[1]?` · 다시 볼 ${c[0]+c[1]}`:''}</small></button>`}).join('')}</div>
+  <div class="btns"><button class="ghost" id="redoAll" ${redo.length?'':'disabled'}>다시 볼 문제만 모아 풀기 (${redo.length})</button></div>
+  <p class="note">기록은 이 기기 브라우저에 저장됩니다. 문제는 「토익 RC 문법 랜덤 테스트」와 같은 298문제이고, 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
+  scrollTo(0,0);
+}
+function intro(k){
+  const u=UNITS[k],ids=bank.filter(b=>b.unit===u).map(b=>b.id),c=counts(ids);
+  app.innerHTML=`<div class="top"><span><b>${k+1}. ${esc(u)}</b> · ${ids.length}문제</span><button class="link" id="home">단원 목록</button></div>
+  <div class="rules"><h2>먼저 규칙부터</h2>${rulesHTML(u)}</div>
+  <p>문제를 볼 때마다 <b>"빈칸 앞뒤에 뭐가 있지?"</b>를 먼저 보고, 위 규칙 중 어느 것인지 떠올린 다음 고르세요.</p>
+  <div class="btns"><button data-start="${k}">문제 풀기 시작</button>${c[0]+c[1]?`<button class="ghost" data-redo="${k}">이 단원 다시 볼 문제만 (${c[0]+c[1]})</button>`:''}</div>`;
+  scrollTo(0,0);
+}
+function start(ids,title){
+  // 다시 볼 문제 → 안 푼 문제 → 힌트로 해결 → 바로 이해 순서, 같은 묶음 안에서는 섞기
+  const rank=i=>{const r=st.r[i];return r===0?0:r===undefined?1:r===1?2:3};
+  const order=shuffle(ids).sort((a,b)=>rank(a)-rank(b));
+  st.s={title,ids:order,i:0,res:[],q:{tries:0,h1:false,h2:false,wrong:[],done:false}};save();show();
+}
+function show(){
+  const s=st.s;if(!s)return home();
+  if(s.i>=s.ids.length)return summary();
+  const b=bank[s.ids[s.i]],q=s.q,clue=q.h1||q.done,r=s.res[s.i];
+  app.innerHTML=`<div class="top"><span><b>${esc(s.title)}</b> · ${s.i+1} / ${s.ids.length}</span><button class="link" id="home">단원 목록</button></div>
+  <div class="card">
+    <p class="stem">${stemHTML(b,clue,q.done)}</p>
+    <div class="opts">${b.o.map((o,k)=>{let c='';if(q.done&&k===b.a)c='right';else if(q.wrong.includes(k))c='wrong';
+      return `<button class="opt ${c}" data-o="${k}" ${q.done||q.wrong.includes(k)?'disabled':''}><span>${L[k]}</span>${esc(o)}</button>`}).join('')}</div>
+    ${q.done?'':`<div class="helps"><button class="ghost" id="h1" ${q.h1?'disabled':''}>1단계 · 단서 보기</button><button class="ghost" id="h2" ${q.h2||!q.h1?'disabled':''}>2단계 · 규칙 힌트</button></div>`}
+    ${q.wrong.length&&!q.done?`<div class="box bn"><b>아니에요.</b>힌트를 보고 한 번 더 골라 보세요.</div>`:''}
+    ${clue?`<div class="box b1"><b>단서</b>${kind(b)} 노랗게 표시된 곳이 답을 정하는 단서입니다.</div>`:''}
+    ${q.h2&&!q.done?`<div class="box b2"><b>판단 규칙</b>${masked(b)}</div>`:''}
+    ${q.done?`<div class="box ${r===0?'bn':'bx'}"><b>정답 ${L[b.a]}. ${esc(b.o[b.a])}<span class="res r${r}">${LABEL[r]}</span></b>${esc(b.e)}</div>
+      <div class="btns"><button id="next">${s.i+1<s.ids.length?'다음 문제':'결과 보기'}</button></div>`:''}
+    <details><summary>${esc(b.unit)} 규칙 카드 보기</summary><div class="rules">${rulesHTML(b.unit)}</div></details>
+  </div>`;
+}
+function pick(k){
+  const s=st.s,b=bank[s.ids[s.i]],q=s.q;if(q.done)return;
+  q.tries++;
+  if(k===b.a){q.done=true;s.res[s.i]=(q.tries===1&&!q.h1&&!q.h2)?2:1}
+  else{q.wrong.push(k);
+    if(q.tries>=2||b.o.length<=2){q.done=true;s.res[s.i]=0}
+    else{q.h1=true;q.h2=true}}
+  if(q.done)st.r[b.id]=s.res[s.i];
+  save();show();
+}
+function summary(){
+  const s=st.s,c=[0,0,0];s.res.forEach(r=>c[r]++);
+  const redo=s.ids.filter((id,i)=>s.res[i]<2);
+  app.innerHTML=`<div class="sum"><div class="big">${c[2]} / ${s.ids.length}</div><p>바로 이해 ${c[2]} · 힌트로 해결 ${c[1]} · 다시 볼 문제 ${c[0]}</p>
+  <div class="btns">${redo.length?`<button id="again">헷갈린 ${redo.length}문제 다시 풀기</button>`:''}<button class="ghost" id="home">단원 목록</button></div></div>`;
+  st.s.redo=redo;save();scrollTo(0,0);
+}
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.disabled)return;
+  if(t.dataset.u!==undefined)return intro(+t.dataset.u);
+  if(t.dataset.start!==undefined){const u=UNITS[+t.dataset.start];return start(bank.filter(b=>b.unit===u).map(b=>b.id),u)}
+  if(t.dataset.redo!==undefined){const u=UNITS[+t.dataset.redo];return start(bank.filter(b=>b.unit===u&&st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id),u+' 다시 보기')}
+  if(t.dataset.o!==undefined)return pick(+t.dataset.o);
+  const id=t.id;
+  if(id==='home')return home();
+  if(id==='redoAll')return start(bank.filter(b=>st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id),'다시 볼 문제');
+  if(id==='again')return start(st.s.redo,st.s.title.replace(/ 다시 보기$/,'')+' 다시 보기');
+  if(id==='h1'){st.s.q.h1=true;save();return show()}
+  if(id==='h2'){st.s.q.h2=true;save();return show()}
+  if(id==='next'){st.s.i++;st.s.q={tries:0,h1:false,h2:false,wrong:[],done:false};save();show();scrollTo(0,0)}
+});
+st.s?show():home();
+}
+</script>
+</body>
+</html>
