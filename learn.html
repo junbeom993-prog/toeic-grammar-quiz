@@ -410,7 +410,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261215090928',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261215090932',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -592,7 +592,7 @@ function show(){
       return `<button class="opt ${c}" data-o="${k}" ${q.done||q.wrong.includes(k)?'disabled':''}><span>${L[k]}</span>${esc(o)}</button>`}).join('')}</div>
     ${q.done?'':`<div class="helps"><button class="ghost" id="h1" ${q.h1?'disabled':''}>1단계 · 단서 보기</button><button class="ghost" id="h2" ${q.h2||!q.h1?'disabled':''}>2단계 · 규칙 힌트</button></div>`}
     ${q.wrong.length&&!q.done?`<div class="box bn"><b>아니에요.</b>힌트를 보고 한 번 더 골라 보세요.</div>`:''}
-    ${clue?`<div class="box b1"><b>단서</b>${kind(b)} 노랗게 표시된 곳이 답을 정하는 단서입니다.</div>`:''}
+    ${clue?`<div class="box b1"><b>단서</b>${kind(b)} ${clueIdx(b).hit.size?'노랗게 표시된 단어가 답을 정하는 단서입니다.':'점선으로 표시된 빈칸 바로 앞뒤 단어를 보세요.'}</div>`:''}
     ${q.h2&&!q.done?`<div class="box b2"><b>판단 규칙</b>${masked(b)}</div>`:''}
     ${q.done?`<div class="box ${r===0?'bn':'bx'}"><b>정답 ${L[b.a]}. ${esc(b.o[b.a])}<span class="res r${r}">${LABEL[r]}</span></b>${esc(b.e)}</div>
       <div class="btns"><button id="next">${s.i+1<s.ids.length?'다음 문제':'결과 보기'}</button></div>`:''}
