@@ -410,7 +410,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261215090907',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261215090928',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -518,7 +518,7 @@ const norm=w=>w.toLowerCase().replace(/[^a-z']/g,'');
 function clueIdx(b){
   const words=b.q.split(/\s+/),blank=words.findIndex(w=>w.includes('_____'));
   const optW=new Set(b.o.join(' ').split(/\s+/).map(norm));
-  const toks=[...new Set((b.e.match(/[A-Za-z][A-Za-z']*/g)||[]).map(norm))].filter(t=>t.length>=2&&!optW.has(t)&&!['v','pp','sb','sth','ing'].includes(t));
+  const toks=[...new Set((b.e.match(/[A-Za-z][A-Za-z']*/g)||[]).map(norm))].filter(t=>(t.length>=2||t==='a')&&!optW.has(t)&&!['v','pp','sb','sth','ing'].includes(t));
   const hit=new Set();
   words.forEach((w,i)=>{if(i===blank)return;const n=norm(w);if(!n)return;
     for(const t of toks){
