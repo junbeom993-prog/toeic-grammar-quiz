@@ -79,6 +79,9 @@ details .rules{margin:8px 0 0}
 .sum .big{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1;color:var(--mainInk)}
 .sum p{color:var(--soft);margin:8px 0 0}
 .sum .btns{justify-content:center}
+.sync{font-size:14px;color:var(--soft);margin:10px 0 0}
+.rules.mix,.rules.resume{border:2px solid var(--main)}
+.rules.resume{border-color:var(--acc)}
 .note{font-size:13px;color:var(--soft);margin-top:22px}
 </style>
 </head>
@@ -410,7 +413,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261215091012',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261215092636',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -552,40 +555,90 @@ const rulesHTML=u=>`<ol>${(RULES[u]||[]).map(r=>`<li>${r}</li>`).join('')}</ol>`
 function counts(ids){const c=[0,0,0,0];for(const i of ids){const r=st.r[i];c[r===undefined?3:r]++}return c}
 const meter=(c,n)=>`<div class="meter">${[2,1,0].map(k=>`<i class="m${k}" style="width:${c[k]/n*100}%"></i>`).join('')}</div>`;
 
+// 섞어 풀기: 단원별 줄(큐)에서 남은 문제 수에 비례해 10문제씩 뽑는다(최대잉여법). 한 바퀴(298문제) 동안 중복·누락 없음
+const SIZE=10;
+const queues=()=>Object.fromEntries(UNITS.map(u=>[u,shuffle(bank.filter(b=>b.unit===u).map(b=>b.id))]));
+const isWrong=i=>st.r[i]!==undefined&&st.r[i]<2;
+function alloc(pool,need){
+  const ids=[],us=UNITS.filter(u=>pool[u]&&pool[u].length);if(!us.length||need<=0)return ids;
+  const R=us.reduce((n,u)=>n+pool[u].length,0),give={},frac={};let n=0;
+  for(const u of us){const s=Math.min(need*pool[u].length/R,pool[u].length);give[u]=Math.floor(s);frac[u]=s-give[u]+Math.random()*1e-6;n+=give[u]}
+  for(const u of us.slice().sort((x,y)=>frac[y]-frac[x])){if(n>=need)break;if(give[u]<pool[u].length){give[u]++;n++}}
+  while(n<need){const u=us.find(u=>give[u]<pool[u].length);if(!u)break;give[u]++;n++}
+  for(const u of us)for(let k=0;k<give[u];k++)ids.push(pool[u].pop());
+  return ids;
+}
+function fixMix(){
+  const m=st.mix;if(!m||typeof m.q!=='object'){st.mix={q:queues(),round:1};return}
+  for(const u of UNITS){const a=Array.isArray(m.q[u])?m.q[u].filter(i=>i<N&&bank[i].unit===u):null;m.q[u]=a||shuffle(bank.filter(b=>b.unit===u).map(b=>b.id))}
+  for(const k of Object.keys(m.q))if(!UNITS.includes(k))delete m.q[k];
+}
+fixMix();
+const mixLeft=()=>UNITS.reduce((n,u)=>n+st.mix.q[u].length,0);
+function dealMix(){
+  const m=st.mix;let ids=alloc(m.q,SIZE);
+  if(ids.length<SIZE){
+    // 한 바퀴 끝: 새 바퀴를 섞고, 이번 묶음에 이미 든 문제는 새 바퀴 맨 마지막 순서로 돌린다
+    m.q=queues();m.round++;const held={};
+    for(const u of UNITS){held[u]=m.q[u].filter(i=>ids.includes(i));m.q[u]=m.q[u].filter(i=>!ids.includes(i))}
+    ids=ids.concat(alloc(m.q,SIZE-ids.length));for(const u of UNITS)m.q[u]=held[u].concat(m.q[u]);
+  }
+  start(shuffle(ids),`섞어 풀기 ${m.round}바퀴째`,'mix');
+}
+function dealWrong(){
+  const pool={};for(const u of UNITS)pool[u]=shuffle(bank.filter(b=>b.unit===u&&isWrong(b.id)).map(b=>b.id));
+  const ids=alloc(pool,SIZE);if(ids.length)start(shuffle(ids),'틀린 문제','wrong');
+}
+// 풀다 만 섞어 풀기 묶음을 버리면 안 푼 문제를 줄 맨 앞(다음에 바로 나올 자리)으로 돌려놓는다
+function giveBack(){
+  const s=st.s;if(!s||s.mode!=='mix'||s.i>=s.ids.length)return;
+  for(const id of s.ids.slice(s.q.done?s.i+1:s.i)){const q=st.mix.q[bank[id].unit];if(!q.includes(id))q.push(id)}
+  st.s=null;
+}
 function home(){
-  st.s=null;save();
-  const all=counts(bank.map(b=>b.id)),redo=bank.filter(b=>st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id);
+  if(st.s&&st.s.i>=st.s.ids.length)st.s=null;
+  save();
+  const all=counts(bank.map(b=>b.id)),wr=bank.filter(b=>isWrong(b.id)).length,s=st.s,
+    done=N-mixLeft()-(s&&s.mode==='mix'?s.ids.length-s.i-(s.q.done?1:0):0);
   app.innerHTML=`<ol class="steps">
     <li><b>1. 규칙 보기</b>단원마다 답을 정하는 규칙 3~5개를 먼저 봅니다.</li>
     <li><b>2. 단서로 풀기</b>막히면 단서 보기 → 규칙 힌트 순서로 엽니다. 틀려도 한 번 더 고를 수 있습니다.</li>
-    <li><b>3. 이유 확인</b>풀고 나면 왜 그 답인지 봅니다. 헷갈린 문제는 따로 모아 다시 풉니다.</li></ol>
-  <h2>단원 고르기</h2>
-  <p class="legend"><span><i class="m2"></i>바로 이해 ${all[2]}</span><span><i class="m1"></i>힌트로 해결 ${all[1]}</span><span><i class="m0"></i>다시 볼 문제 ${all[0]}</span><span>안 푼 문제 ${all[3]} / 전체 ${N}</span></p>
+    <li><b>3. 이유 확인</b>풀고 나면 왜 그 답인지 봅니다. 틀린 문제는 따로 모아 다시 풉니다.</li></ol>
+  ${s?`<div class="rules resume"><b>풀던 문제가 있습니다</b> · ${esc(s.title)} ${s.i+1} / ${s.ids.length}<div class="btns"><button id="resume">이어서 풀기</button></div></div>`:''}
+  <div class="rules mix"><h2>전체 섞어 풀기</h2>
+    <p class="legend">18개 단원을 남은 문제 수에 맞춰 골고루 섞어 10문제씩 냅니다. 298문제를 다 풀기 전에는 같은 문제가 다시 나오지 않습니다.</p>
+    <div class="meter"><i class="m2" style="width:${done/N*100}%"></i></div>
+    <p class="legend"><span><b>${st.mix.round}</b>바퀴째</span><span><b>${done}</b> / ${N}문제 풀었음</span><span>틀린 문제 <b>${wr}</b></span></p>
+    <div class="btns"><button id="mix">${done?'이어서 ':''}10문제 섞어 풀기</button><button class="ghost" id="wrong" ${wr?'':'disabled'}>틀린 문제만 10개씩 (${wr})</button></div>
+    <p class="sync"><button class="link" id="mixReset">섞어 풀기 처음부터</button> · <button class="link" id="wclear" ${wr?'':'disabled'}>틀린 문제 기록 비우기</button></p>
+  </div>
+  <h2>단원별로 풀기</h2>
+  <p class="legend"><span><i class="m2"></i>바로 이해 ${all[2]}</span><span><i class="m1"></i>힌트로 해결 ${all[1]}</span><span><i class="m0"></i>틀림 ${all[0]}</span><span>안 푼 문제 ${all[3]} / 전체 ${N}</span></p>
   <div class="units">${UNITS.map((u,k)=>{const ids=bank.filter(b=>b.unit===u).map(b=>b.id),c=counts(ids);
-    return `<button class="unit" data-u="${k}"><strong>${k+1}. ${esc(u)}</strong>${meter(c,ids.length)}<small>${ids.length}문제 · 바로 이해 ${c[2]}${c[0]+c[1]?` · 다시 볼 ${c[0]+c[1]}`:''}</small></button>`}).join('')}</div>
-  <div class="btns"><button class="ghost" id="redoAll" ${redo.length?'':'disabled'}>다시 볼 문제만 모아 풀기 (${redo.length})</button></div>
-  <p class="note">기록은 이 기기 브라우저에 저장됩니다. 문제는 「토익 RC 문법 랜덤 테스트」와 같은 298문제이고, 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
+    return `<button class="unit" data-u="${k}"><strong>${k+1}. ${esc(u)}</strong>${meter(c,ids.length)}<small>${ids.length}문제 · 바로 이해 ${c[2]}${c[0]+c[1]?` · 틀린 문제 ${c[0]+c[1]}`:''}</small></button>`}).join('')}</div>
+  <p class="note">틀린 문제 = 틀렸거나 힌트를 보고 맞힌 문제. 힌트 없이 한 번에 맞히면 목록에서 빠집니다. 기록은 이 기기 브라우저에 저장됩니다. 문제는 「토익 RC 문법 랜덤 테스트」와 같은 298문제이고, 해설은 문제풀이용으로 새로 쓴 요약입니다.</p>`;
   scrollTo(0,0);
 }
 function intro(k){
   const u=UNITS[k],ids=bank.filter(b=>b.unit===u).map(b=>b.id),c=counts(ids);
-  app.innerHTML=`<div class="top"><span><b>${k+1}. ${esc(u)}</b> · ${ids.length}문제</span><button class="link" id="home">단원 목록</button></div>
+  app.innerHTML=`<div class="top"><span><b>${k+1}. ${esc(u)}</b> · ${ids.length}문제</span><button class="link" id="home">처음 화면</button></div>
   <div class="rules"><h2>먼저 규칙부터</h2>${rulesHTML(u)}</div>
   <p>문제를 볼 때마다 <b>"빈칸 앞뒤에 뭐가 있지?"</b>를 먼저 보고, 위 규칙 중 어느 것인지 떠올린 다음 고르세요.</p>
-  <div class="btns"><button data-start="${k}">문제 풀기 시작</button>${c[0]+c[1]?`<button class="ghost" data-redo="${k}">이 단원 다시 볼 문제만 (${c[0]+c[1]})</button>`:''}</div>`;
+  <div class="btns"><button data-start="${k}">문제 풀기 시작</button>${c[0]+c[1]?`<button class="ghost" data-redo="${k}">이 단원 틀린 문제만 (${c[0]+c[1]})</button>`:''}</div>`;
   scrollTo(0,0);
 }
-function start(ids,title){
-  // 다시 볼 문제 → 안 푼 문제 → 힌트로 해결 → 바로 이해 순서, 같은 묶음 안에서는 섞기
+function start(ids,title,mode){
+  giveBack();
+  // 단원별 풀기: 틀린 문제 → 안 푼 문제 → 힌트로 해결 → 바로 이해 순서, 같은 묶음 안에서는 섞기
   const rank=i=>{const r=st.r[i];return r===0?0:r===undefined?1:r===1?2:3};
-  const order=shuffle(ids).sort((a,b)=>rank(a)-rank(b));
-  st.s={title,ids:order,i:0,res:[],q:{tries:0,h1:false,h2:false,wrong:[],done:false}};save();show();
+  const order=mode?ids:shuffle(ids).sort((a,b)=>rank(a)-rank(b));
+  st.s={title,mode:mode||'unit',ids:order,i:0,res:[],q:{tries:0,h1:false,h2:false,wrong:[],done:false}};save();show();scrollTo(0,0);
 }
 function show(){
   const s=st.s;if(!s)return home();
   if(s.i>=s.ids.length)return summary();
   const b=bank[s.ids[s.i]],q=s.q,clue=q.h1||q.done,r=s.res[s.i];
-  app.innerHTML=`<div class="top"><span><b>${esc(s.title)}</b> · ${s.i+1} / ${s.ids.length}</span><button class="link" id="home">단원 목록</button></div>
+  app.innerHTML=`<div class="top"><span><b>${esc(s.title)}</b> · ${s.i+1} / ${s.ids.length}</span><button class="link" id="home">처음 화면</button></div>
   <div class="card">
     <p class="stem">${stemHTML(b,clue,q.done)}</p>
     <div class="opts">${b.o.map((o,k)=>{let c='';if(q.done&&k===b.a)c='right';else if(q.wrong.includes(k))c='wrong';
@@ -611,26 +664,34 @@ function pick(k){
 }
 function summary(){
   const s=st.s,c=[0,0,0];s.res.forEach(r=>c[r]++);
-  const redo=s.ids.filter((id,i)=>s.res[i]<2);
-  app.innerHTML=`<div class="sum"><div class="big">${c[2]} / ${s.ids.length}</div><p>바로 이해 ${c[2]} · 힌트로 해결 ${c[1]} · 다시 볼 문제 ${c[0]}</p>
-  <div class="btns">${redo.length?`<button id="again">헷갈린 ${redo.length}문제 다시 풀기</button>`:''}<button class="ghost" id="home">단원 목록</button></div></div>`;
+  const redo=s.ids.filter((id,i)=>s.res[i]<2),wr=bank.filter(b=>isWrong(b.id)).length;
+  const more=s.mode==='mix'?`<button id="mix">다음 10문제</button>`:s.mode==='wrong'&&wr?`<button id="wrong">틀린 문제 다음 10개 (${wr})</button>`:'';
+  app.innerHTML=`<div class="sum"><div class="big">${c[2]} / ${s.ids.length}</div><p>바로 이해 ${c[2]} · 힌트로 해결 ${c[1]} · 틀림 ${c[0]}${s.mode==='mix'?` · 섞어 풀기 ${N-mixLeft()} / ${N}`:''}</p>
+  <div class="btns">${more}${redo.length&&s.mode!=='wrong'?`<button class="${more?'ghost':''}" id="again">방금 틀린 ${redo.length}문제 다시</button>`:''}<button class="ghost" id="home">처음 화면</button></div></div>`;
   st.s.redo=redo;save();scrollTo(0,0);
 }
+function confirm2(t,msg){if(t.dataset.sure==='1')return true;t.dataset.sure='1';t.textContent=msg;return false}
 app.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.dataset.u!==undefined)return intro(+t.dataset.u);
   if(t.dataset.start!==undefined){const u=UNITS[+t.dataset.start];return start(bank.filter(b=>b.unit===u).map(b=>b.id),u)}
-  if(t.dataset.redo!==undefined){const u=UNITS[+t.dataset.redo];return start(bank.filter(b=>b.unit===u&&st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id),u+' 다시 보기')}
+  if(t.dataset.redo!==undefined){const u=UNITS[+t.dataset.redo];return start(bank.filter(b=>b.unit===u&&isWrong(b.id)).map(b=>b.id),u+' 다시 보기')}
   if(t.dataset.o!==undefined)return pick(+t.dataset.o);
   const id=t.id;
   if(id==='home')return home();
-  if(id==='redoAll')return start(bank.filter(b=>st.r[b.id]!==undefined&&st.r[b.id]<2).map(b=>b.id),'다시 볼 문제');
+  if(id==='resume'){show();return scrollTo(0,0)}
+  if(id==='mix')return dealMix();
+  if(id==='wrong')return dealWrong();
   if(id==='again')return start(st.s.redo,st.s.title.replace(/ 다시 보기$/,'')+' 다시 보기');
+  if(id==='mixReset'){if(!confirm2(t,'정말 섞어 풀기를 처음부터 할까요? 한 번 더 누르세요 (틀린 문제 기록은 남습니다)'))return;
+    if(st.s&&st.s.mode==='mix')st.s=null;st.mix={q:queues(),round:1};save();return home()}
+  if(id==='wclear'){if(!confirm2(t,'정말 틀린 문제 기록을 비울까요? 한 번 더 누르세요'))return;
+    for(const k of Object.keys(st.r))if(st.r[k]<2)delete st.r[k];if(st.s&&st.s.mode==='wrong')st.s=null;save();return home()}
   if(id==='h1'){st.s.q.h1=true;save();return show()}
   if(id==='h2'){st.s.q.h2=true;save();return show()}
   if(id==='next'){st.s.i++;st.s.q={tries:0,h1:false,h2:false,wrong:[],done:false};save();show();scrollTo(0,0)}
 });
-st.s?show():home();
+st.s&&st.s.i<st.s.ids.length?show():home();
 }
 </script>
 </body>
