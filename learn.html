@@ -417,7 +417,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261216113056',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216113059',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -495,7 +495,11 @@ const RULES={
 '가정법':['If + <b>과거</b>, would/could + 동사원형 → 지금 사실과 반대',
  'If + <b>had p.p.</b>, would have p.p. → 과거 사실과 반대',
  'If를 빼고 뒤집기: <b>Had</b> + 주어 + p.p., <b>Should</b> + 주어 + 동사원형',
- '실제로 일어날 수 있는 조건: If + 현재, will / 명령문']
+ '실제로 일어날 수 있는 조건: If + 현재, will / 명령문'],
+'장문 빈칸(Part 6)':['빈칸 <b>문장만</b> 보지 말고 앞뒤 문장을 읽는다. 시제는 지문의 날짜·과거 사건으로 정한다 <em>영수증은 이미 발급 → have indicated</em>',
+ '접속부사(However, Therefore, In addition)는 <b>앞뒤 문장의 관계</b>로 고른다: 반대 / 결과 / 추가',
+ '문장 넣기: 다음 문장의 <b>this, she, the figure</b> 같은 지시어가 가리킬 내용을 고른다',
+ '마지막 빈칸 문장은 글의 목적(감사·요청·안내)에 맞는 <b>마무리</b>를 고른다']
 };
 
 const L='ABCD',KEY='toeic-learn-v1';
