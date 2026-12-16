@@ -481,7 +481,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261216153822',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216160428',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -806,7 +806,8 @@ function show(){
 function pick(k){
   const s=st.s,b=bank[s.ids[s.i]],q=s.q;if(q.done)return;
   q.tries++;
-  if(k===b.a){q.done=true;s.res[s.i]=(q.tries===1&&!q.h1&&!q.h2)?2:1}
+  // 한 번이라도 틀리면 두 번째에 맞혀도 '틀림'(0)으로 남긴다
+  if(k===b.a){q.done=true;s.res[s.i]=q.wrong.length?0:(q.h1||q.h2)?1:2}
   else{q.wrong.push(k);
     if(q.tries>=2||b.o.length<=2){q.done=true;s.res[s.i]=0}
     else{q.h1=true;q.h2=true}}
