@@ -54,6 +54,10 @@ button.link{min-height:44px;padding:0 4px;background:none;border:0;color:var(--m
 .stem{font-size:19px;line-height:1.75;margin:0 0 16px;font-weight:500}
 .stem u{text-decoration:none;display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 2px;text-align:center}
 .stem u.fill{color:var(--ok);border-color:var(--ok);font-weight:800}
+.stem.psg{font-size:16px;line-height:1.7;font-weight:400}
+.stem .ptit{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+.stem .pl{display:block;margin-top:8px}
+.opts.long{grid-template-columns:1fr}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .near{border-bottom:2px dotted var(--acc)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -413,7 +417,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261215092636',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216113045',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
