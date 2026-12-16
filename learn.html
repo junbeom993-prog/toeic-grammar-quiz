@@ -417,7 +417,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261216113045',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216113048',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -537,7 +537,8 @@ function clueIdx(b){
 function stemHTML(b,showClue,done){
   const {words,blank,hit}=clueIdx(b);
   const near=new Set(hit.size?[]:[blank-1,blank+1]);
-  return words.map((w,i)=>{
+  return psg(words.map((w,i)=>{
+    if(w==='¶')return '\u0001';
     if(i===blank){const [pre,post]=w.split('_____');return esc(pre)+(done?`<u class="fill">${esc(b.o[b.a])}</u>`:'<u>&nbsp;</u>')+esc(post)}
     if(showClue&&hit.has(i))return `<mark>${esc(w)}</mark>`;
     if(showClue&&near.has(i))return `<span class="near">${esc(w)}</span>`;
