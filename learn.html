@@ -417,7 +417,7 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261216113050',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216113056',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
@@ -651,8 +651,8 @@ function show(){
   const b=bank[s.ids[s.i]],q=s.q,clue=q.h1||q.done,r=s.res[s.i];
   app.innerHTML=`<div class="top"><span><b>${esc(s.title)}</b> · ${s.i+1} / ${s.ids.length}</span><button class="link" id="home">처음 화면</button></div>
   <div class="card">
-    <p class="stem">${stemHTML(b,clue,q.done)}</p>
-    <div class="opts">${b.o.map((o,k)=>{let c='';if(q.done&&k===b.a)c='right';else if(q.wrong.includes(k))c='wrong';
+    <p class="stem${b.q.includes('¶')?' psg':''}">${stemHTML(b,clue,q.done)}</p>
+    <div class="opts${b.o.some(o=>o.length>40)?' long':''}">${b.o.map((o,k)=>{let c='';if(q.done&&k===b.a)c='right';else if(q.wrong.includes(k))c='wrong';
       return `<button class="opt ${c}" data-o="${k}" ${q.done||q.wrong.includes(k)?'disabled':''}><span>${L[k]}</span>${esc(o)}</button>`}).join('')}</div>
     ${q.done?'':`<div class="helps"><button class="ghost" id="h1" ${q.h1?'disabled':''}>1단계 · 단서 보기</button><button class="ghost" id="h2" ${q.h2||!q.h1?'disabled':''}>2단계 · 규칙 힌트</button></div>`}
     ${q.wrong.length&&!q.done?`<div class="box bn"><strong>아니에요.</strong>힌트를 보고 한 번 더 골라 보세요.</div>`:''}
