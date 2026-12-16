@@ -470,11 +470,19 @@ If drinking water _____ the standards of quality set by the law, that means the 
 
 <script>
 {
-const APPVER='20261216113143',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
+const APPVER='20261216115105',SRC='https://raw.githubusercontent.com/junbeom993-prog/toeic-grammar-quiz/main/learn.html';
 fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
   const m=h.match(/const APPVER='(\d+)'/);
   if(m&&m[1]>APPVER&&h.includes('id="bank"')){document.open();document.write(h);document.close()}
 }).catch(()=>{});
+// 홈 화면 앱: 항상 최신 파일을 받는 서비스 워커를 켜고, 앱을 다시 열(화면에 돌아올) 때마다 새 버전이 있으면 새로고침
+if(location.protocol==='https:'&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const check=()=>fetch('learn.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
+    const m=h.match(/const APPVER='(\d+)'/);if(m&&m[1]>APPVER)location.reload();
+  }).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+}
 
 const RULES={
 '명사':['관사(a/the)·소유격(our, Mr. Kim\'s)·형용사 <b>뒤</b>, 전치사 <b>뒤</b> → <b>명사</b> 자리 <em>the ___ of / for ___</em>',
